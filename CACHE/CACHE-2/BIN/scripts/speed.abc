@@ -1,0 +1,15 @@
+strash
+&get -n
+&fraig -x
+&put
+scorr
+dc2
+strash
+&get -n
+&dch -f
+&nf
+&put
+buffer -G 320 -N 6 -S 50 -p
+upsize
+dnsize
+stime -p

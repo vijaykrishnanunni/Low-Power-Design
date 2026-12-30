@@ -1,0 +1,12 @@
+# Check the Verilog and SystemVerilog descriptions of the isolated core.
+read_verilog -sv CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+read_verilog CACHE/cache_1/cache_cg_opiso/cache_lp.v
+proc
+memory
+async2sync
+opt -full
+equiv_make cache_2way_clock_gated_oi cache_2way_clock_gated_oi_v pair
+hierarchy -top pair
+equiv_simple
+equiv_induct -seq 2
+equiv_status -assert

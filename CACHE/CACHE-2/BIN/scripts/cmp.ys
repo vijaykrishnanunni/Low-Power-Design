@@ -1,0 +1,12 @@
+# Compare baseline and clock-enabled cores.
+read_verilog -sv CACHE/cache_0/cache0.sv
+read_verilog -sv CACHE/cache_1/cache_cg/cache_1_genus_cg.sv
+proc
+memory
+async2sync
+opt -full
+equiv_make cache_2way_baseline cache_2way_clock_gated pair
+hierarchy -top pair
+equiv_simple
+equiv_induct -seq 2
+equiv_status -assert

@@ -1,0 +1,13 @@
+# Compare the baseline to the isolated implementation from aligned sequential state.
+read_verilog -sv CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+read_verilog -sv CACHE/cache_0/cache0.sv
+proc
+memory
+async2sync
+opt -full
+rename -hide w:req_tag w:req_index w:req_word_off w:req_byte_off w:line* w:byte* w:word* w:result* w:hit_data w:lookup_hit w:hit_way w:way?_hit
+equiv_make cache_2way_baseline cache_2way_clock_gated_oi pair
+hierarchy -top pair
+equiv_simple
+equiv_induct -seq 2
+equiv_status -assert
