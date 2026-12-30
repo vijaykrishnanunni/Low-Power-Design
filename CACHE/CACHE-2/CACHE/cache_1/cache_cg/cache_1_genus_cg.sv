@@ -1,0 +1,280 @@
+// Enable-based clock gating for synthesis.
+module cache_2way_clock_gated (
+    input logic clk,
+    input logic rst_n,
+
+    // CPU-side read interface
+    input logic        req_valid,
+    input logic [31:0] req_addr,
+    input logic        req_size,       // 1 = word, 0 = byte
+    output logic       req_ready,
+    output logic       resp_valid,
+    output logic       hit,
+    output logic [31:0] rd_data,
+
+    // Memory-side line-fill interface
+    output logic        mem_req_valid,
+    output logic [31:0] mem_req_addr,
+    input logic         mem_req_ready,
+    input logic         mem_resp_valid,
+    input logic [255:0] mem_resp_data
+);
+
+  // Cache storage: 2 ways x 4 sets
+  logic        valid_arr [1:0][3:0];
+  logic [24:0] tag_arr   [1:0][3:0];
+  logic [255:0] data_arr [1:0][3:0];
+  logic        lru_arr   [3:0];
+
+  // Address fields
+  wire [24:0] req_tag      = req_addr[31:7];
+  wire [1:0]  req_index    = req_addr[6:5];
+  wire [2:0]  req_word_off = req_addr[4:2];
+  wire [1:0]  req_byte_off = req_addr[1:0];
+
+  // EDIT: Preserve the two match signals for the final 32-bit selection.
+  (* keep *) wire way0_hit;
+  assign way0_hit = valid_arr[0][req_index] &&
+                  (tag_arr[0][req_index] == req_tag);
+
+  (* keep *) wire way1_hit;
+  assign way1_hit = valid_arr[1][req_index] &&
+                  (tag_arr[1][req_index] == req_tag);
+
+  wire lookup_hit = way0_hit | way1_hit;
+  wire hit_way    = way1_hit;
+
+  // EDIT: Prepare both results in parallel with tag comparison.
+  wire [255:0] line0 = data_arr[0][req_index];
+  wire [255:0] line1 = data_arr[1][req_index];
+  wire [31:0] word0 = line0[32*req_word_off +: 32];
+  wire [31:0] word1 = line1[32*req_word_off +: 32];
+  wire [7:0] byte0 = word0[8*req_byte_off +: 8];
+  wire [7:0] byte1 = word1[8*req_byte_off +: 8];
+  (* keep *) wire [31:0] result0;
+  assign result0 = req_size ? word0 : {24'b0, byte0};
+  (* keep *) wire [31:0] result1;
+  assign result1 = req_size ? word1 : {24'b0, byte1};
+  wire [31:0] hit_data = ({32{way0_hit}} & result0) |
+                         ({32{way1_hit}} & result1);
+
+  // FSM states
+  typedef enum logic [1:0] {
+      IDLE,
+      MISS_REQ,
+      MISS_WAIT,
+      FILL
+  } state_t;
+
+  state_t state, state_n;
+
+  // Latched miss information
+  logic [1:0]  miss_index_q;
+  logic [24:0] miss_tag_q;
+  logic        victim_way_q;
+  logic [2:0]  miss_word_off_q;
+  logic [1:0]  miss_byte_off_q;
+  logic        miss_size_q;
+
+  // Registered memory response
+  logic [255:0] mem_resp_data_q;
+
+  // Select requested data from filled cache line
+  wire [31:0] fill_word =
+              mem_resp_data_q[32*miss_word_off_q +: 32];
+
+  wire [7:0]  fill_byte =
+              fill_word[8*miss_byte_off_q +: 8];
+
+  wire [31:0] fill_data =
+                miss_size_q ? fill_word :
+                              {24'b0, fill_byte};
+
+  // Existing control conditions
+  wire fill_wr_en =
+              (state == FILL);
+
+  wire miss_accept_en =
+              rst_n && (state == IDLE) &&
+              req_valid &&
+              !lookup_hit;
+
+  wire hit_en =
+              rst_n && (state == IDLE) &&
+              req_valid &&
+              lookup_hit;
+
+  // Clock-enable conditions
+  // These are intended to be recognized by Genus
+  // and converted into library ICG cells.
+
+  // EDIT: Keep the state flops idle on hits and during memory stalls.
+  wire fsm_clk_en = (state_n != state);
+
+  // Miss context only changes when a miss is accepted.
+  wire miss_ctx_clk_en =
+              miss_accept_en;
+
+  // Memory response register only changes when valid
+  // memory data is received.
+  // EDIT: Capture exactly when the FSM enters FILL, including fast returns.
+  wire mem_resp_clk_en = mem_resp_valid &&
+                         ((state == MISS_WAIT) ||
+                          ((state == MISS_REQ) && mem_req_ready));
+
+  // Cache arrays only change during FILL.
+  wire cache_array_clk_en =
+              fill_wr_en;
+
+  // LRU changes only on hit or fill.
+  wire lru_clk_en =
+              hit_en ||
+              fill_wr_en;
+
+  integer wi, si;
+  // EDIT: Only the LRU process writes this loop counter.
+  integer li;
+
+  // Combinational FSM and output logic
+  always_comb begin
+    state_n       = state;
+    req_ready     = 1'b0;
+    resp_valid    = 1'b0;
+    hit           = 1'b0;
+    rd_data       = '0;
+    mem_req_valid = 1'b0;
+    mem_req_addr  = '0;
+
+    case (state)
+
+      IDLE: begin
+        // EDIT: An asserted reset must never acknowledge a CPU transfer.
+        req_ready = rst_n;
+        if (rst_n && req_valid) begin
+          rd_data = hit_data;
+          if (lookup_hit) begin
+            resp_valid = 1'b1;
+            hit        = 1'b1;
+          end
+          else begin
+            state_n = MISS_REQ;
+          end
+
+        end
+      end
+
+      MISS_REQ: begin
+        mem_req_valid = 1'b1;
+
+        mem_req_addr = {
+            miss_tag_q,
+            miss_index_q,
+            5'b00000
+        };
+
+        // EDIT: A response can arrive on the request handshake itself.
+        if (mem_req_ready) begin
+          if (mem_resp_valid)
+            state_n = FILL;
+          else
+            state_n = MISS_WAIT;
+        end
+      end
+
+      MISS_WAIT: begin
+        if (mem_resp_valid)
+          state_n = FILL;
+      end
+
+      FILL: begin
+        resp_valid = 1'b1;
+        hit        = 1'b0;
+        rd_data    = fill_data;
+        state_n    = IDLE;
+      end
+
+      default: begin
+        state_n = IDLE;
+      end
+    endcase
+  end
+
+  // FSM state register
+  // Genus can infer clock gating from fsm_clk_en.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      state <= IDLE;
+    end
+    else if (fsm_clk_en) begin
+      state <= state_n;
+    end
+  end
+
+  // Miss-context registers
+  // Updated only when a miss is accepted.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      miss_index_q    <= '0;
+      miss_tag_q      <= '0;
+      victim_way_q    <= 1'b0;
+      miss_word_off_q <= '0;
+      miss_byte_off_q <= '0;
+      miss_size_q     <= 1'b0;
+    end
+    else if (miss_ctx_clk_en) begin
+      miss_index_q    <= req_index;
+      miss_tag_q      <= req_tag;
+      victim_way_q    <= lru_arr[req_index];
+      miss_word_off_q <= req_word_off;
+      miss_byte_off_q <= req_byte_off;
+      miss_size_q     <= req_size;
+    end
+  end
+
+  // Registered memory response
+  // Updated only when memory returns a valid response.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      mem_resp_data_q <= '0;
+    end
+    else if (mem_resp_clk_en) begin
+      mem_resp_data_q <= mem_resp_data;
+    end
+  end
+
+  // Cache arrays
+  // Written only during FILL.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      for (wi = 0; wi < 2; wi = wi + 1)
+        for (si = 0; si < 4; si = si + 1)
+          valid_arr[wi][si] <= 1'b0;
+    end
+    else if (cache_array_clk_en) begin
+      valid_arr[victim_way_q][miss_index_q] <= 1'b1;
+    end
+  end
+
+  // LRU
+  // Updated only on hit or fill.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      for (li = 0; li < 4; li = li + 1)
+        lru_arr[li] <= 1'b0;
+    end
+    else if (lru_clk_en) begin
+      if (hit_en)
+        lru_arr[req_index] <= ~hit_way;
+      else if (fill_wr_en)
+        lru_arr[miss_index_q] <= ~victim_way_q;
+    end
+  end
+
+  // EDIT: Reset the validity flags separately and leave tag and data flops reset-free.
+  always_ff @(posedge clk) begin
+    if (cache_array_clk_en) begin
+      tag_arr[victim_way_q][miss_index_q]  <= miss_tag_q;
+      data_arr[victim_way_q][miss_index_q] <= mem_resp_data_q;
+    end
+  end
+endmodule

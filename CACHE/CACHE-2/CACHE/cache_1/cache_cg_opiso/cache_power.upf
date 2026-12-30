@@ -1,0 +1,54 @@
+# EDIT: This file targets the wrapper, which already declares all four PMU inputs.
+upf_version 3.1
+set_design_top cache_power_top
+
+# EDIT: Only the switch drives VDD_CACHE. No external driver shares this net.
+create_supply_port VDD_AON -direction in
+create_supply_port VDD_RET -direction in
+create_supply_port VSS -direction in
+create_supply_net VDD_AON
+create_supply_net VDD_CACHE
+create_supply_net VDD_RET
+create_supply_net VSS
+connect_supply_net VDD_AON -ports {VDD_AON}
+connect_supply_net VDD_RET -ports {VDD_RET}
+connect_supply_net VSS -ports {VSS}
+
+create_supply_set SS_AON -function {power VDD_AON} -function {ground VSS}
+create_supply_set SS_CACHE -function {power VDD_CACHE} -function {ground VSS}
+create_supply_set SS_RET -function {power VDD_RET} -function {ground VSS}
+
+# EDIT: The always-on wrapper supplies the controls and hosts the output clamps.
+create_power_domain PD_AON -include_scope -supply {primary SS_AON}
+create_power_domain PD_CACHE -elements {u_cache} -supply {primary SS_CACHE}
+
+# EDIT: A closed switch passes the source voltage. The TT nominal voltage is 1.8 V.
+# No characterized switch cell was identified in the supplied libraries.
+create_power_switch PS_CACHE \
+    -domain PD_AON \
+    -input_supply_port {vin VDD_AON} \
+    -output_supply_port {vout VDD_CACHE} \
+    -control_port {sleep cache_sleep} \
+    -on_state {ON vin {!sleep}} \
+    -off_state {OFF {sleep}}
+
+# EDIT: Clamp all child outputs to zero in the powered parent. SLEEP is active high.
+set_isolation ISO_CACHE_OUT \
+    -domain PD_CACHE -applies_to outputs -clamp_value 0 \
+    -isolation_supply SS_AON -isolation_signal cache_iso \
+    -isolation_sense high -location parent
+use_interface_cell CACHE_CLAMP -strategy ISO_CACHE_OUT -domain PD_CACHE \
+    -lib_cells {sky130_fd_sc_hd__lpflow_inputiso0p_1}
+
+# EDIT: Retain all cache state together. This requires a retention-capable library.
+set_retention RET_CACHE -domain PD_CACHE -retention_supply SS_RET \
+    -save_signal {cache_save high} -restore_signal {cache_restore high}
+
+# EDIT: Define states on actual ports, including the switch output.
+add_port_state VDD_AON -state {AON_ON 1.8}
+add_port_state PS_CACHE/vout -state {CACHE_ON 1.8} -state {CACHE_OFF off}
+add_port_state VDD_RET -state {RET_ON 1.8}
+add_port_state VSS -state {GND 0.0}
+create_pst CACHE_PST -supplies {VDD_AON PS_CACHE/vout VDD_RET VSS}
+add_pst_state CACHE_NORMAL -pst CACHE_PST -state {AON_ON CACHE_ON RET_ON GND}
+add_pst_state CACHE_SLEEP -pst CACHE_PST -state {AON_ON CACHE_OFF RET_ON GND}
