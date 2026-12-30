@@ -1,0 +1,34 @@
+CACHE/cache_0/cache0.sv
+CACHE/cache_0/cache0.sv:110: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+reset ready=1
+req=1 ready=1 resp=1
+next cycle resp_valid=0 rd_data=00000000
+after 4 more clocks state=2 ready=0
+reproduce_original.sv:14: $finish called at 71 (1s)
+CACHE/cache_1/cache_cg/cache_1_genus_cg.sv
+CACHE/cache_1/cache_cg/cache_1_genus_cg.sv:161: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+reset ready=1
+req=1 ready=1 resp=1
+next cycle resp_valid=0 rd_data=00000000
+after 4 more clocks state=2 ready=0
+reproduce_original.sv:14: $finish called at 71 (1s)
+CACHE/cache_1/cache_cg/cache_icg_rtl.sv
+CACHE/cache_1/cache_cg/cache_icg_rtl.sv:220: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+reset ready=1
+req=1 ready=1 resp=1
+next cycle resp_valid=0 rd_data=00000000
+after 4 more clocks state=2 ready=0
+reproduce_original.sv:14: $finish called at 71 (1s)
+CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:191: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+reset ready=1
+req=1 ready=1 resp=1
+next cycle resp_valid=0 rd_data=00000000
+after 4 more clocks state=2 ready=0
+reproduce_original.sv:14: $finish called at 71 (1s)
+CACHE/cache_1/cache_cg_opiso/cache_lp.v
+reset ready=1
+req=1 ready=1 resp=1
+next cycle resp_valid=0 rd_data=00000000
+after 4 more clocks state=2 ready=0
+reproduce_original.sv:14: $finish called at 71 (1s)

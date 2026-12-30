@@ -1,0 +1,279 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog -sv -DUPF_NATIVE CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv CACHE/cache_1/cache_cg_opiso/cache_power_top.sv; hierarchy -check -top cache_power_top; proc; check -assert; write_json build/hierarchy.json' --
+
+1. Executing Verilog-2005 frontend: CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+Parsing SystemVerilog input from `CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv' to AST representation.
+Generating RTLIL representation for module `\cache_2way_clock_gated_oi'.
+Warning: Replacing memory \lru_arr with list of registers. See CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:281
+Warning: Replacing memory \valid_arr with list of registers. See CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:270
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: CACHE/cache_1/cache_cg_opiso/cache_power_top.sv
+Parsing SystemVerilog input from `CACHE/cache_1/cache_cg_opiso/cache_power_top.sv' to AST representation.
+Generating RTLIL representation for module `\cache_power_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+
+3.2. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124 in module cache_2way_clock_gated_oi.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102 in module cache_2way_clock_gated_oi.
+Marked 3 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79 in module cache_2way_clock_gated_oi.
+Marked 3 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75 in module cache_2way_clock_gated_oi.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75 in module cache_2way_clock_gated_oi.
+Removed a total of 4 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 26 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~20 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:87$5_DATA[0:0]$152
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:83$4_DATA[0:0]$147
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+     1/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$136
+     2/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_DATA[255:0]$135
+     3/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_ADDR[31:0]$134
+     4/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$133
+     5/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_DATA[24:0]$132
+     6/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_ADDR[31:0]$131
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+     1/19: $4$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$121
+     2/19: $4$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$122
+     3/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$116
+     4/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$117
+     5/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$119
+     6/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$118
+     7/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$115
+     8/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$114
+     9/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$113
+    10/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$112
+    11/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$111
+    12/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$110
+    13/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$109
+    14/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$108
+    15/19: $1\li[31:0]
+    16/19: $0\lru_arr[3][0:0]
+    17/19: $0\lru_arr[2][0:0]
+    18/19: $0\lru_arr[1][0:0]
+    19/19: $0\lru_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+     1/14: $2$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR[2:0]$96
+     2/14: $2$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA[0:0]$97
+     3/14: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA[0:0]$95
+     4/14: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR[2:0]$94
+     5/14: $1\si[31:0]
+     6/14: $1\wi[31:0]
+     7/14: $0\valid_arr[7][0:0]
+     8/14: $0\valid_arr[6][0:0]
+     9/14: $0\valid_arr[5][0:0]
+    10/14: $0\valid_arr[4][0:0]
+    11/14: $0\valid_arr[3][0:0]
+    12/14: $0\valid_arr[2][0:0]
+    13/14: $0\valid_arr[1][0:0]
+    14/14: $0\valid_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+     1/1: $0\mem_resp_data_q[255:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+     1/11: $3$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$87
+     2/11: $2$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$86
+     3/11: $2$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR[1:0]$85
+     4/11: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$84
+     5/11: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR[1:0]$83
+     6/11: $0\miss_size_q[0:0]
+     7/11: $0\miss_byte_off_q[1:0]
+     8/11: $0\miss_word_off_q[2:0]
+     9/11: $0\victim_way_q[0:0]
+    10/11: $0\miss_tag_q[24:0]
+    11/11: $0\miss_index_q[1:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+     1/1: $0\state[1:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+     1/17: $6\state_n[1:0]
+     2/17: $5\state_n[1:0]
+     3/17: $4\state_n[1:0]
+     4/17: $3\hit[0:0]
+     5/17: $3\resp_valid[0:0]
+     6/17: $3\state_n[1:0]
+     7/17: $2\state_n[1:0]
+     8/17: $2\hit[0:0]
+     9/17: $2\resp_valid[0:0]
+    10/17: $2\rd_data[31:0]
+    11/17: $1\state_n[1:0]
+    12/17: $1\rd_data[31:0]
+    13/17: $1\hit[0:0]
+    14/17: $1\resp_valid[0:0]
+    15/17: $1\req_ready[0:0]
+    16/17: $1\mem_req_addr[31:0]
+    17/17: $1\mem_req_valid[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:87$5_DATA' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:83$4_DATA' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\req_ready' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\resp_valid' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\hit' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\rd_data' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\mem_req_valid' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\mem_req_addr' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\state_n' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$549' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$550' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$551' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.\li' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$558' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[0]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$563' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[1]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$568' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[2]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$573' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[3]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$578' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$583' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$588' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$593' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$598' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\wi' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$603' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\si' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$608' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[0]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$613' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[1]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$618' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[2]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$623' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[3]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$628' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[4]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$633' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[5]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$638' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[6]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$643' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[7]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$648' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$653' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$658' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\mem_resp_data_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+  created $adff cell `$procdff$663' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_index_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$668' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_tag_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$673' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\victim_way_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$678' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_word_off_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$683' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_byte_off_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$688' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_size_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$693' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$698' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$703' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\state' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+  created $adff cell `$procdff$708' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+Found and cleaned up 5 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Found and cleaned up 2 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Found and cleaned up 2 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+Found and cleaned up 6 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+Cleaned up 20 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+Optimizing module cache_2way_clock_gated_oi.
+<suppressed ~85 debug messages>
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module cache_power_top...
+Checking module cache_2way_clock_gated_oi...
+Found and reported 0 problems.
+
+6. Executing JSON backend.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: b597f3c610, CPU: user 0.08s system 0.00s, MEM: 18.91 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 38% 1x check (0 sec), 25% 3x read_verilog (0 sec), ...

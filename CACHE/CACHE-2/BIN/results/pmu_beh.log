@@ -1,0 +1,2 @@
+PASS PMU sequencing, isolation, blocked requests, retained-state protocol and cold wake
+verification/power_tb.sv:71: $finish called at 229000 (1ps)

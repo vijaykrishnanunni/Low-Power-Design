@@ -1,0 +1,119 @@
+python3 verification/vectors.py
+python3 scripts/map.py baseline
+sh scripts/models.sh
+python3 scripts/map.py cg
+python3 scripts/map.py icg
+python3 scripts/map.py oi
+Seed 413, 3740 cycles, 834 completed CPU reads
+bytes=444 evictions=473 hits=353 misses=481 resets=4 same_cycle_fills=74 stalled_cycles=689 words=390
+python3 scripts/map.py oi_v
+python3 scripts/map.py power
+icg area 113453.811200 ICG 5 ISO 0
+oi area 76407.030400 ICG 11 ISO 0
+cg area 77065.161600 ICG 11 ISO 0
+baseline area 116953.417600 ICG 0 ISO 0
+oi_v area 76407.030400 ICG 11 ISO 0
+icg tt 8.0153 2.9510 0.5656 0.1449 5.0829 0.3057
+cg tt 8.0153 2.8490 0.5656 0.1449 5.0145 0.3525
+oi tt 8.0153 2.8886 0.5656 0.1449 5.0849 0.3649
+oi_v tt 8.0153 2.8886 0.5656 0.1449 5.0849 0.3649
+baseline tt 8.0153 2.8762 0.5656 0.3312
+cg ss 8.2427 0.1892 0.2415 0.1959 2.3614 0.6126
+icg ss 8.2427 0.2798 0.2415 0.1959 2.4140 0.5055
+oi ss 8.2427 0.1449 0.2415 0.1959 2.3994 0.6184
+cg ff 7.9707 3.5823 0.6331 0.1364 5.6418 0.3149
+python3 scripts/lint.py
+oi_v ss 8.2427 0.1449 0.2415 0.1959 2.3994 0.6184
+power area 83571.401600 ICG 11 ISO 68
+baseline ss 8.2427 0.1476 0.2415 0.5543
+PASS Verilator lint and joint Icarus elaboration
+python3 scripts/check_intent.py
+icg ff 7.9707 3.5910 0.6331 0.1364 5.6018 0.2777
+mkdir -p build
+yosys -s scripts/cmp.ys > build/cmp.log 2>&1
+power tt 8.0153 2.8870 0.5656 0.1449 5.1047 0.3657
+oi ff 7.9707 3.4515 0.6331 0.1364 5.6028 0.3314
+mkdir -p build
+yosys -s scripts/oi_proof.ys > build/oi_proof.log 2>&1
+oi_v ff 7.9707 3.4515 0.6331 0.1364 5.6028 0.3314
+mkdir -p build
+yosys -s scripts/equivalence.ys > build/equivalence.log 2>&1
+baseline ff 7.9707 3.5566 0.6331 0.2686
+python3 scripts/sim.py baseline rtl
+baseline rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py cg rtl
+power ss 8.2427 0.2772 0.2415 0.1959 2.5583 0.6205
+UPF commands not supported (ignored): upf_version, create_supply_port, connect_supply_net, create_supply_set, create_power_switch, use_interface_cell, add_port_state, create_pst, add_pst_state
+UPF commands not supported (ignored): upf_version, create_supply_port, connect_supply_net, create_supply_set, use_interface_cell, add_port_state, create_pst, add_pst_state
+Project checks only. Actual power transitions and physical mapping need a power-aware tool.
+PASS tt ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS ss ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS ff ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS cache_power.upf Tcl parsing, wrapper, supplies, domain, controls, isolation, two PST rows
+PASS OpenLEC subset. Commands outside its parser: upf_version, create_supply_port, connect_supply_net, create_supply_set, create_power_switch, use_interface_cell, add_port_state, create_pst, add_pst_state
+PASS cache_external.upf Tcl parsing, wrapper, supplies, domain, controls, isolation, two PST rows
+PASS OpenLEC subset. Commands outside its parser: upf_version, create_supply_port, connect_supply_net, create_supply_set, use_interface_cell, add_port_state, create_pst, add_pst_state
+tclsh verification/check_genus.tcl
+Intent inspection finished before physical cell implementation.
+cg rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+Check nominal UPF voltages against the selected PVT view.
+Check nominal UPF voltages against the selected PVT view.
+Check nominal UPF voltages against the selected PVT view.
+Intent inspection finished before physical cell implementation.
+python3 scripts/sim.py icg rtl
+Check nominal UPF voltages against the selected PVT view.
+Check nominal UPF voltages against the selected PVT view.
+Check nominal UPF voltages against the selected PVT view.
+Intent inspection finished before physical cell implementation.
+PASS 27 Tcl branch and path checks with stand-in commands. Genus was not run.
+python3 scripts/sim.py oi rtl
+oi rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py oi_v rtl
+icg rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py power rtl
+oi_v rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py baseline gate
+power rtl PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py cg gate
+power ff 7.9707 3.4082 0.6331 0.1364 5.5848 0.3363
+python3 scripts/sim.py icg gate
+cg gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py oi gate
+icg gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py oi_v gate
+oi gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+python3 scripts/sim.py power gate
+grep 'Equivalence successfully proven' build/oi_proof.log
+  Equivalence successfully proven!
+sh verification/extra.sh
+PASS low-phase clock gating and reset during high pulse
+verification/icg_tb.sv:19: $finish called at 15000 (1ps)
+PASS low-phase clock gating and reset during high pulse
+verification/icg_tb.sv:19: $finish called at 15000 (1ps)
+PASS PMU sequencing, isolation, blocked requests, retained-state protocol and cold wake
+verification/power_tb.sv:71: $finish called at 229000 (1ps)
+PASS PMU sequencing, isolation, blocked requests, retained-state protocol and cold wake
+verification/power_tb.sv:71: $finish called at 229000 (1ps)
+PASS PMU sequencing, isolation, blocked requests, retained-state protocol and cold wake
+verification/power_tb.sv:71: $finish called at 209000 (1ps)
+baseline gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+power gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+oi_v gate PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)
+grep 'Equivalence successfully proven' build/cmp.log
+  Equivalence successfully proven!
+grep 'Equivalence successfully proven' build/equivalence.log
+  Equivalence successfully proven!
+python3 scripts/summary.py
+PASS six designs, three corners, RTL and mapped replays. See build/summary.csv.

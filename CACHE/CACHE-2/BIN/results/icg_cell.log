@@ -1,0 +1,2 @@
+PASS low-phase clock gating and reset during high pulse
+verification/icg_tb.sv:19: $finish called at 15000 (1ps)

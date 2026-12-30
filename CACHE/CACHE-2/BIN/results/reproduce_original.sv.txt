@@ -1,0 +1,16 @@
+module test;
+ reg clk=0,rst_n=1,req_valid=1,req_size=1,mem_req_ready=0,mem_resp_valid=0;
+ reg [31:0] req_addr=32'h184;
+ reg [255:0] mem_resp_data={8{32'h12345678}};
+ wire req_ready, resp_valid, hit, mem_req_valid;
+ wire [31:0] rd_data, mem_req_addr;
+ `DUT dut(.*);
+ always #5 clk=~clk;
+ initial begin
+ #1 rst_n=0; #2 $display("reset ready=%b",req_ready);
+ #7 rst_n=1; #10 req_valid=0; mem_req_ready=1; mem_resp_valid=1;
+ #1 $display("req=%b ready=%b resp=%b",mem_req_valid,mem_req_ready,mem_resp_valid);
+ #9 mem_resp_valid=0; #1 $display("next cycle resp_valid=%b rd_data=%h",resp_valid,rd_data);
+ #40 $display("after 4 more clocks state=%d ready=%b",dut.state,req_ready); $finish;
+ end
+endmodule

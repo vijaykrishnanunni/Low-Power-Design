@@ -1,0 +1,28 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.031 MB sources in 2 modules, into 0.054 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.034 s (elab=0.003, cvt=0.017, bld=0.000); cpu 0.033 s on 1 threads; alloced 9.500 MB
+PASS baseline (cache_2way_baseline)
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.033 MB sources in 2 modules, into 0.057 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.024 s (elab=0.002, cvt=0.011, bld=0.000); cpu 0.017 s on 1 threads; alloced 9.688 MB
+PASS cg (cache_2way_clock_gated)
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.034 MB sources in 3 modules, into 0.070 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.022 s (elab=0.003, cvt=0.010, bld=0.000); cpu 0.022 s on 1 threads; alloced 9.820 MB
+PASS icg (cache_2way_clock_gated_icg)
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.034 MB sources in 2 modules, into 0.061 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.011 s on 1 threads; alloced 9.695 MB
+PASS oi (cache_2way_clock_gated_oi)
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.033 MB sources in 2 modules, into 0.062 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.014 s (elab=0.001, cvt=0.007, bld=0.000); cpu 0.014 s on 1 threads; alloced 9.695 MB
+PASS oi_v (cache_2way_clock_gated_oi_v)
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.056 MB sources in 3 modules, into 0.066 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.013 s (elab=0.001, cvt=0.006, bld=0.000); cpu 0.012 s on 1 threads; alloced 9.637 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.056 MB sources in 3 modules, into 0.065 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.018 s (elab=0.001, cvt=0.006, bld=0.000); cpu 0.018 s on 1 threads; alloced 9.637 MB
+PASS power (cache_power_top)
+PASS Verilog-2005 compatibility and combined RTL elaboration

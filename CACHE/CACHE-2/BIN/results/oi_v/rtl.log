@@ -1,0 +1,2 @@
+PASS 3740 cycles, all 68 output bits checked per cycle
+verification/cache_tb.sv:41: $finish called at 37401000 (1ps)

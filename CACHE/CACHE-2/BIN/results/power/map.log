@@ -1,0 +1,1445 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `build/power/map.ys' --
+
+1. Executing Liberty frontend: CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+Imported 429 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+Parsing SystemVerilog input from `CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv' to AST representation.
+Generating RTLIL representation for module `\cache_2way_clock_gated_oi'.
+Warning: Replacing memory \lru_arr with list of registers. See CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:281
+Warning: Replacing memory \valid_arr with list of registers. See CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:270
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: CACHE/cache_1/cache_cg_opiso/cache_power_top.sv
+Parsing SystemVerilog input from `CACHE/cache_1/cache_cg_opiso/cache_power_top.sv' to AST representation.
+Generating RTLIL representation for module `\cache_power_top'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+
+4.2. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+Removed 0 unused modules.
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Used module:     \cache_2way_clock_gated_oi
+Removed 0 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124 in module cache_2way_clock_gated_oi.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102 in module cache_2way_clock_gated_oi.
+Marked 3 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79 in module cache_2way_clock_gated_oi.
+Marked 3 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79 in module cache_2way_clock_gated_oi.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77 in module cache_2way_clock_gated_oi.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75 in module cache_2way_clock_gated_oi.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75 in module cache_2way_clock_gated_oi.
+Removed a total of 4 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 26 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Found async reset \rst_n in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~20 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:87$5_DATA[0:0]$152
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:83$4_DATA[0:0]$147
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+     1/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$136
+     2/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_DATA[255:0]$135
+     3/6: $1$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_ADDR[31:0]$134
+     4/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$133
+     5/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_DATA[24:0]$132
+     6/6: $1$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_ADDR[31:0]$131
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+     1/19: $4$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$121
+     2/19: $4$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$122
+     3/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$116
+     4/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$117
+     5/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$119
+     6/19: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$118
+     7/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$115
+     8/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$114
+     9/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$113
+    10/19: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$112
+    11/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA[0:0]$111
+    12/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR[1:0]$110
+    13/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA[0:0]$109
+    14/19: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR[1:0]$108
+    15/19: $1\li[31:0]
+    16/19: $0\lru_arr[3][0:0]
+    17/19: $0\lru_arr[2][0:0]
+    18/19: $0\lru_arr[1][0:0]
+    19/19: $0\lru_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+     1/14: $2$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR[2:0]$96
+     2/14: $2$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA[0:0]$97
+     3/14: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA[0:0]$95
+     4/14: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR[2:0]$94
+     5/14: $1\si[31:0]
+     6/14: $1\wi[31:0]
+     7/14: $0\valid_arr[7][0:0]
+     8/14: $0\valid_arr[6][0:0]
+     9/14: $0\valid_arr[5][0:0]
+    10/14: $0\valid_arr[4][0:0]
+    11/14: $0\valid_arr[3][0:0]
+    12/14: $0\valid_arr[2][0:0]
+    13/14: $0\valid_arr[1][0:0]
+    14/14: $0\valid_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+     1/1: $0\mem_resp_data_q[255:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+     1/11: $3$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$87
+     2/11: $2$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$86
+     3/11: $2$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR[1:0]$85
+     4/11: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$84
+     5/11: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR[1:0]$83
+     6/11: $0\miss_size_q[0:0]
+     7/11: $0\miss_byte_off_q[1:0]
+     8/11: $0\miss_word_off_q[2:0]
+     9/11: $0\victim_way_q[0:0]
+    10/11: $0\miss_tag_q[24:0]
+    11/11: $0\miss_index_q[1:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+     1/1: $0\state[1:0]
+Creating decoders for process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+     1/17: $6\state_n[1:0]
+     2/17: $5\state_n[1:0]
+     3/17: $4\state_n[1:0]
+     4/17: $3\hit[0:0]
+     5/17: $3\resp_valid[0:0]
+     6/17: $3\state_n[1:0]
+     7/17: $2\state_n[1:0]
+     8/17: $2\hit[0:0]
+     9/17: $2\resp_valid[0:0]
+    10/17: $2\rd_data[31:0]
+    11/17: $1\state_n[1:0]
+    12/17: $1\rd_data[31:0]
+    13/17: $1\hit[0:0]
+    14/17: $1\resp_valid[0:0]
+    15/17: $1\req_ready[0:0]
+    16/17: $1\mem_req_addr[31:0]
+    17/17: $1\mem_req_valid[0:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:87$5_DATA' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:83$4_DATA' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\req_ready' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\resp_valid' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\hit' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\rd_data' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\mem_req_valid' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\mem_req_addr' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+No latch inferred for signal `\cache_2way_clock_gated_oi.\state_n' from process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$549' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$550' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$551' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_oi.\li' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$558' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[0]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$563' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[1]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$568' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[2]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$573' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\lru_arr[3]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$578' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$583' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:285$8_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$588' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$593' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:287$9_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+  created $adff cell `$procdff$598' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\wi' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$603' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\si' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$608' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[0]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$613' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[1]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$618' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[2]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$623' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[3]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$628' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[4]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$633' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[5]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$638' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[6]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$643' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\valid_arr[7]' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$648' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$653' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:273$7_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+  created $adff cell `$procdff$658' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\mem_resp_data_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+  created $adff cell `$procdff$663' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_index_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$668' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_tag_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$673' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\victim_way_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$678' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_word_off_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$683' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_byte_off_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$688' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\miss_size_q' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$693' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_ADDR' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$698' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+  created $adff cell `$procdff$703' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_oi.\state' using process `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+  created $adff cell `$procdff$708' with positive edge clock and positive level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$150'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$145'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:292$124'.
+Found and cleaned up 5 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:278$102'.
+Found and cleaned up 2 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:266$90'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:256$88'.
+Found and cleaned up 2 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:236$79'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:226$77'.
+Found and cleaned up 6 empty switches in `\cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+Removing empty process `cache_2way_clock_gated_oi.$proc$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$75'.
+Cleaned up 20 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+Optimizing module cache_2way_clock_gated_oi.
+<suppressed ~85 debug messages>
+
+5.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module cache_2way_clock_gated_oi.
+<suppressed ~1 debug messages>
+
+5.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+<suppressed ~27 debug messages>
+
+5.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 75 unused cells and 327 unused wires.
+<suppressed ~88 debug messages>
+
+5.6. Executing CHECK pass (checking for obvious problems).
+Checking module cache_power_top...
+Found and reported 0 problems.
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~183 debug messages>
+Removed a total of 61 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$397.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$429.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$437.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$439.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$446.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$455.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$457.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$466.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$468.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$477.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$479.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$487.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$495.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$503.
+    dead port 2/2 on $mux $flatten\u_cache.$procmux$511.
+Removed 15 multiplexer ports.
+<suppressed ~39 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+    Consolidated identical input bits for $mux cell $flatten\u_cache.$procmux$180:
+      Old ports: A=256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=256'1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130
+      New ports: A=1'0, B=1'1, Y=$flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0]
+      New connections: $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [255:1] = { $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] $flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_EN[255:0]$130 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_cache.$procmux$189:
+      Old ports: A=25'0000000000000000000000000, B=25'1111111111111111111111111, Y=$flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127
+      New ports: A=1'0, B=1'1, Y=$flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0]
+      New connections: $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [24:1] = { $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] $flatten\u_cache.$0$memwr$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:294$10_EN[24:0]$127 [0] }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$518: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $auto$opt_reduce.cc:137:opt_pmux$713 \u_cache.fill_wr_en }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$523: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $auto$opt_reduce.cc:137:opt_pmux$715 }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$528: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $auto$opt_reduce.cc:137:opt_pmux$717 \u_cache.fill_wr_en }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$533: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $auto$opt_reduce.cc:137:opt_pmux$719 }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$538: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:146$70_Y $auto$opt_reduce.cc:137:opt_pmux$721 }
+    New ctrl vector for $pmux cell $flatten\u_cache.$procmux$543: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:146$70_Y $auto$opt_reduce.cc:137:opt_pmux$723 }
+  Optimizing cells in module \cache_power_top.
+Performed a total of 8 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+5.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+5.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.7.16. Finished OPT passes. (There is nothing left to do.)
+
+5.8. Executing FSM pass (extract and optimize FSM).
+
+5.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking cache_power_top.u_cache.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+5.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.9. Executing OPT pass (performing simple optimizations).
+
+5.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+5.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_cache.$procdff$708 ($adff) from module cache_power_top (D = \u_cache.state_n, Q = \u_cache.state).
+Adding EN signal on $flatten\u_cache.$procdff$693 ($adff) from module cache_power_top (D = \u_cache.iso_req_size, Q = \u_cache.miss_size_q).
+Adding EN signal on $flatten\u_cache.$procdff$688 ($adff) from module cache_power_top (D = \u_cache.iso_req_addr [1:0], Q = \u_cache.miss_byte_off_q).
+Adding EN signal on $flatten\u_cache.$procdff$683 ($adff) from module cache_power_top (D = \u_cache.iso_req_addr [4:2], Q = \u_cache.miss_word_off_q).
+Adding EN signal on $flatten\u_cache.$procdff$678 ($adff) from module cache_power_top (D = $flatten\u_cache.$3$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:248$6_DATA[0:0]$87, Q = \u_cache.victim_way_q).
+Adding EN signal on $flatten\u_cache.$procdff$673 ($adff) from module cache_power_top (D = \u_cache.iso_req_addr [31:7], Q = \u_cache.miss_tag_q).
+Adding EN signal on $flatten\u_cache.$procdff$668 ($adff) from module cache_power_top (D = \u_cache.iso_req_addr [6:5], Q = \u_cache.miss_index_q).
+Adding EN signal on $flatten\u_cache.$procdff$663 ($adff) from module cache_power_top (D = \mem_resp_data, Q = \u_cache.mem_resp_data_q).
+Adding EN signal on $flatten\u_cache.$procdff$648 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[7]).
+Adding EN signal on $flatten\u_cache.$procdff$643 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[6]).
+Adding EN signal on $flatten\u_cache.$procdff$638 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[5]).
+Adding EN signal on $flatten\u_cache.$procdff$633 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[4]).
+Adding EN signal on $flatten\u_cache.$procdff$628 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[3]).
+Adding EN signal on $flatten\u_cache.$procdff$623 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[2]).
+Adding EN signal on $flatten\u_cache.$procdff$618 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[1]).
+Adding EN signal on $flatten\u_cache.$procdff$613 ($adff) from module cache_power_top (D = 1'1, Q = \u_cache.valid_arr[0]).
+Adding EN signal on $flatten\u_cache.$procdff$578 ($adff) from module cache_power_top (D = $flatten\u_cache.$procmux$260_Y, Q = \u_cache.lru_arr[3]).
+Adding EN signal on $flatten\u_cache.$procdff$573 ($adff) from module cache_power_top (D = $flatten\u_cache.$procmux$275_Y, Q = \u_cache.lru_arr[2]).
+Adding EN signal on $flatten\u_cache.$procdff$568 ($adff) from module cache_power_top (D = $flatten\u_cache.$procmux$292_Y, Q = \u_cache.lru_arr[1]).
+Adding EN signal on $flatten\u_cache.$procdff$563 ($adff) from module cache_power_top (D = $flatten\u_cache.$procmux$311_Y, Q = \u_cache.lru_arr[0]).
+
+5.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 28 unused cells and 28 unused wires.
+<suppressed ~29 debug messages>
+
+5.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+<suppressed ~4 debug messages>
+
+5.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+5.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+5.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+5.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+5.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.9.23. Finished OPT passes. (There is nothing left to do.)
+
+5.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port cache_power_top.$flatten\u_cache.$auto$proc_memwr.cc:45:proc_memwr$709 (u_cache.tag_arr).
+Removed top 29 address bits (of 32) from memory init port cache_power_top.$flatten\u_cache.$auto$proc_memwr.cc:45:proc_memwr$710 (u_cache.data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_power_top.$flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:94$28 (u_cache.data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_power_top.$flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:95$31 (u_cache.data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_power_top.$flatten\u_cache.$memrd$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:84$17 (u_cache.tag_arr).
+Removed top 29 address bits (of 32) from memory read port cache_power_top.$flatten\u_cache.$memrd$\tag_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:88$22 (u_cache.tag_arr).
+Removed top 1 bits (of 2) from mux cell cache_power_top.$flatten\u_cache.$procmux$435 ($mux).
+Removed top 2 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$374_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$363_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$353_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_power_top.$flatten\u_cache.$procmux$291_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_power_top.$flatten\u_cache.$procmux$284_CMP0 ($eq).
+Removed top 29 bits (of 32) from mux cell cache_power_top.$flatten\u_cache.$procmux$186 ($mux).
+Removed top 2 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$177_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$176_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$175_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$168_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$167_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_power_top.$flatten\u_cache.$procmux$166_CMP0 ($eq).
+Removed top 29 bits (of 32) from port A of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149 ($add).
+Removed top 29 bits (of 32) from port Y of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149 ($add).
+Removed top 30 bits (of 32) from port A of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148 ($sub).
+Removed top 31 bits (of 32) from port A of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137 ($sub).
+Removed top 30 bits (of 32) from port Y of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101 ($add).
+Removed top 29 bits (of 32) from port A of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101 ($add).
+Removed top 30 bits (of 32) from port A of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$100 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$100 ($sub).
+Removed top 1 bits (of 2) from port B of cell cache_power_top.$flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:146$70 ($eq).
+Removed top 26 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$56 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$53 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$45 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$42 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$39 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_power_top.$flatten\u_cache.$shiftx$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$36 ($shiftx).
+Removed top 1 bits (of 2) from port Y of cell cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137 ($sub).
+Removed top 29 bits (of 32) from wire cache_power_top.$flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_ADDR[31:0]$128.
+Removed top 3 bits (of 256) from wire cache_power_top.$flatten\u_cache.$0$memwr$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:295$11_DATA[255:0]$129.
+Removed top 1 bits (of 2) from wire cache_power_top.$flatten\u_cache.$5\state_n[1:0].
+Removed top 29 bits (of 32) from wire cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101_Y.
+Removed top 29 bits (of 32) from wire cache_power_top.$flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149_Y.
+Removed top 29 bits (of 32) from wire cache_power_top.$flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$100_Y.
+
+5.11. Executing PEEPOPT pass (run peephole optimizers).
+
+5.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+5.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cache_power_top:
+  creating $macc model for $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101 ($add).
+  creating $macc model for $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149 ($add).
+  creating $macc model for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$100 ($sub).
+  creating $macc model for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137 ($sub).
+  creating $macc model for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148 ($sub).
+  merging $macc model for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$100 into $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101.
+  creating $alu model for $macc $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137.
+  creating $alu model for $macc $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148.
+  creating $alu model for $macc $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149.
+  creating $macc cell for $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$101: $auto$alumacc.cc:365:replace_macc$798
+  creating $alu model for $flatten\u_cache.$procmux$259_CMP0 ($eq): merged with $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148.
+  creating $alu cell for $flatten\u_cache.$add$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$149: $auto$alumacc.cc:495:replace_alu$799
+  creating $alu cell for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$148, $flatten\u_cache.$procmux$259_CMP0: $auto$alumacc.cc:495:replace_alu$802
+  creating $alu cell for $flatten\u_cache.$sub$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:0$137: $auto$alumacc.cc:495:replace_alu$807
+  created 3 $alu and 1 $macc cells.
+
+5.14. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module cache_power_top that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:95$31 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y }.
+    Found 1 candidates: $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:94$28
+    Analyzing resource sharing with $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:94$28 ($memrd):
+      Found 1 activation_patterns using ctrl signal { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y }.
+      Activation pattern for cell $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:95$31: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y } = 2'11
+      Activation pattern for cell $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:94$28: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y } = 2'11
+      Size of SAT problem: 7 cells, 49 variables, 106 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y } = 2'11
+  Analyzing resource sharing options for $flatten\u_cache.$memrd$\data_arr$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:94$28 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $flatten\u_cache.$eq$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:123$59_Y $flatten\u_cache.$logic_and$CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv:176$76_Y }.
+    No candidates found.
+
+5.15. Executing OPT pass (performing simple optimizations).
+
+5.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+5.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+5.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+5.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.15.16. Finished OPT passes. (There is nothing left to do.)
+
+5.16. Executing MEMORY pass.
+
+5.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing cache_power_top.u_cache.data_arr write port 0.
+  Analyzing cache_power_top.u_cache.tag_arr write port 0.
+
+5.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_cache.data_arr'[0] in module `\cache_power_top': no output FF found.
+Checking read port `\u_cache.data_arr'[1] in module `\cache_power_top': no output FF found.
+Checking read port `\u_cache.tag_arr'[0] in module `\cache_power_top': no output FF found.
+Checking read port `\u_cache.tag_arr'[1] in module `\cache_power_top': no output FF found.
+Checking read port address `\u_cache.data_arr'[0] in module `\cache_power_top': no address FF found.
+Checking read port address `\u_cache.data_arr'[1] in module `\cache_power_top': no address FF found.
+Checking read port address `\u_cache.tag_arr'[0] in module `\cache_power_top': no address FF found.
+Checking read port address `\u_cache.tag_arr'[1] in module `\cache_power_top': no address FF found.
+
+5.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory cache_power_top.u_cache.data_arr by address:
+Consolidating read ports of memory cache_power_top.u_cache.tag_arr by address:
+
+5.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.18. Executing OPT pass (performing simple optimizations).
+
+5.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+<suppressed ~54 debug messages>
+
+5.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+5.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 1 unused cells and 43 unused wires.
+<suppressed ~2 debug messages>
+
+5.18.5. Finished fast OPT passes.
+
+5.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_cache.data_arr in module \cache_power_top:
+  created 8 $dff cells and 0 static cells of width 256.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+Mapping memory \u_cache.tag_arr in module \cache_power_top:
+  created 8 $dff cells and 0 static cells of width 25.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+
+5.20. Executing OPT pass (performing simple optimizations).
+
+5.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+<suppressed ~35 debug messages>
+
+5.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+5.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[1][2][0]$1000.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[1][2][0]$1000.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[1][1][0]$994.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[1][1][0]$994.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[0][2][3]$988.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[0][2][3]$988.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[0][2][2]$985.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[0][2][2]$985.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[0][1][1]$976.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[0][1][1]$976.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[1][2][1]$877.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[1][2][1]$877.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[1][2][0]$874.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[1][2][0]$874.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[1][1][0]$868.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[1][1][0]$868.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[0][2][3]$862.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[0][2][3]$862.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[0][2][2]$859.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[0][2][2]$859.
+    dead port 1/2 on $mux $memory\u_cache.data_arr$rdmux[0][1][1]$850.
+    dead port 2/2 on $mux $memory\u_cache.data_arr$rdmux[0][1][1]$850.
+    dead port 1/8 on $pmux $flatten\u_cache.$procmux$161.
+    dead port 2/8 on $pmux $flatten\u_cache.$procmux$161.
+    dead port 3/8 on $pmux $flatten\u_cache.$procmux$161.
+    dead port 4/8 on $pmux $flatten\u_cache.$procmux$161.
+    dead port 5/8 on $pmux $flatten\u_cache.$procmux$170.
+    dead port 6/8 on $pmux $flatten\u_cache.$procmux$170.
+    dead port 7/8 on $pmux $flatten\u_cache.$procmux$170.
+    dead port 1/2 on $mux $memory\u_cache.tag_arr$rdmux[1][2][1]$1003.
+    dead port 2/2 on $mux $memory\u_cache.tag_arr$rdmux[1][2][1]$1003.
+Removed 31 multiplexer ports.
+<suppressed ~33 debug messages>
+
+5.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+    Consolidated identical input bits for $mux cell $flatten\u_cache.$procmux$538:
+      Old ports: A={ \u_cache.miss_tag_q \u_cache.miss_index_q 5'00000 }, B=0, Y=\u_cache.mem_req_addr
+      New ports: A={ \u_cache.miss_tag_q \u_cache.miss_index_q }, B=27'000000000000000000000000000, Y=\u_cache.mem_req_addr [31:5]
+      New connections: \u_cache.mem_req_addr [4:0] = 5'00000
+  Optimizing cells in module \cache_power_top.
+Performed a total of 1 changes.
+
+5.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.20.6. Executing OPT_SHARE pass.
+
+5.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 0 unused cells and 76 unused wires.
+<suppressed ~1 debug messages>
+
+5.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+5.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.20.14. Executing OPT_SHARE pass.
+
+5.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\u_cache.tag_arr[7]$968 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[7]).
+Adding EN signal on $memory\u_cache.tag_arr[6]$966 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[6]).
+Adding EN signal on $memory\u_cache.tag_arr[5]$964 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[5]).
+Adding EN signal on $memory\u_cache.tag_arr[4]$962 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[4]).
+Adding EN signal on $memory\u_cache.tag_arr[3]$960 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[3]).
+Adding EN signal on $memory\u_cache.tag_arr[2]$958 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[2]).
+Adding EN signal on $memory\u_cache.tag_arr[1]$956 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[1]).
+Adding EN signal on $memory\u_cache.tag_arr[0]$954 ($dff) from module cache_power_top (D = \u_cache.miss_tag_q, Q = \u_cache.tag_arr[0]).
+Adding EN signal on $memory\u_cache.data_arr[7]$842 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[7]).
+Adding EN signal on $memory\u_cache.data_arr[6]$840 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[6]).
+Adding EN signal on $memory\u_cache.data_arr[5]$838 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[5]).
+Adding EN signal on $memory\u_cache.data_arr[4]$836 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[4]).
+Adding EN signal on $memory\u_cache.data_arr[3]$834 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[3]).
+Adding EN signal on $memory\u_cache.data_arr[2]$832 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[2]).
+Adding EN signal on $memory\u_cache.data_arr[1]$830 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[1]).
+Adding EN signal on $memory\u_cache.data_arr[0]$828 ($dff) from module cache_power_top (D = \u_cache.mem_resp_data_q, Q = \u_cache.data_arr[0]).
+
+5.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+5.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_power_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+5.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_power_top.
+Performed a total of 0 changes.
+
+5.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+Removed a total of 0 cells.
+
+5.20.22. Executing OPT_SHARE pass.
+
+5.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+
+5.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+
+5.20.26. Finished OPT passes. (There is nothing left to do.)
+
+5.21. Executing TECHMAP pass (map to technology primitives).
+
+5.21.1. Executing Verilog-2005 frontend: <yosys-share>/techmap.v
+Parsing Verilog input from `<yosys-share>/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { $auto$rtlil.cc:2779:Not$823 2'00 } (3 bits, unsigned)
+  sub \u_cache.miss_index_q (2 bits, unsigned)
+  add 3'011 (3 bits, unsigned)
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$8fabc56b80a569262acfc42757a02ca0b8e91278\_90_pmux for cells of type $pmux.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$b3b6ac92d800c6f07aa48f510f923d86a674e5a7\_90_pmux for cells of type $pmux.
+Using template $paramod$constmap:d52fb5c79053939d5dc2a6fa996717194549edb4$paramod$958f67b8481f0085798c73d1b2b5ba0ce4c14c1f\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~896 debug messages>
+
+5.22. Executing OPT pass (performing simple optimizations).
+
+5.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_power_top.
+<suppressed ~2692 debug messages>
+
+5.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_power_top'.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
+
+5.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_power_top..
+Removed 1752 unused cells and 388 unused wires.
+<suppressed ~1753 debug messages>
+
+5.22.5. Finished fast OPT passes.
+
+5.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `cache_power_top'. Setting top module to cache_power_top.
+
+5.23.1. Analyzing design hierarchy..
+Top module:  \cache_power_top
+
+5.23.2. Analyzing design hierarchy..
+Top module:  \cache_power_top
+Removed 0 unused modules.
+
+5.24. Printing statistics.
+
+=== cache_power_top ===
+
+   Number of wires:                276
+   Number of wire bits:           9401
+   Number of public wires:         105
+   Number of public wire bits:    4329
+   Number of ports:                 18
+   Number of port bits:            366
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5747
+     $_AND_                        162
+     $_DFFE_PN0P_                  304
+     $_DFFE_PP_                   2248
+     $_MUX_                       2666
+     $_NOT_                         34
+     $_OR_                         140
+     $_XOR_                         52
+     $scopeinfo                      1
+     sky130_fd_sc_hd__buf_8         72
+     sky130_fd_sc_hd__lpflow_inputiso0p_1     68
+
+5.25. Executing CHECK pass (checking for obvious problems).
+Checking module cache_power_top...
+Found and reported 0 problems.
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module cache_power_top...
+Found and reported 0 problems.
+
+7. Executing CLOCK_GATE pass (extract clock gating out of flip flops).
+Converted 2540 FFs.
+<suppressed ~2540 debug messages>
+
+8. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+8.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\cache_power_top':
+  mapped 304 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 2248 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+9. Executing ABC pass (technology mapping using ABC).
+
+9.1. Extracting gate netlist of module `\cache_power_top' to `<abc-temp-dir>/input.blif'..
+Extracted 3066 gates and 5662 wires to a netlist network with 2594 inputs and 189 outputs.
+
+9.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -X sky130_fd_sc_hd__*_0 -X sky130_fd_sc_hd__*buf_1 -X sky130_fd_sc_hd__*inv_1 -X sky130_fd_sc_hd__*nor4* -X sky130_fd_sc_hd__*or4b* -X sky130_fd_sc_hd__*and4b* -X sky130_fd_sc_hd__*nand4b* -X sky130_fd_sc_hd__*3b_* -X sky130_fd_sc_hd__*nor3* -X sky130_fd_sc_hd__*or3b* -X sky130_fd_sc_hd__*and3b* -X sky130_fd_sc_hd__or4_* -X sky130_fd_sc_hd__or3_* -X sky130_fd_sc_hd__and4_* -X sky130_fd_sc_hd__and3_* -X sky130_fd_sc_hd__lpflow_* -w ./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.32 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_sram_2kbyte_1rw1r_32x512_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__a2111oi_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__a21boi_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and2_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4bb_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4bb_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4bb_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__buf_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__clkbuf_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__clkinv_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__einvn_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__inv_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand3b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand3b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand3b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4bb_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4bb_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nand4bb_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor3b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4bb_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4bb_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__nor4bb_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__o21ai_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__o311ai_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or2_0" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4b_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4b_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4b_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4bb_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4bb_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4bb_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__xnor3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__xnor3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__xnor3_4" due to dont_use attribute.
+ABC: Library "sky130_fd_sc_hd__ss_100C_1v60" from "./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib" has 240 cells (87 skipped: 63 seq; 12 tri-state; 12 no func; 102 dont_use).  Time =     0.41 sec
+ABC: Memory =   19.89 MB. Time =     0.41 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v ./scripts/abc.constr 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__buf_2".
+ABC: Setting output load to be 50.000000.
+ABC: + source ./scripts/power.abc 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: WireLoad = "none"  Gates =   5858 ( 19.2 %)   Cap =  4.9 ff (  7.4 %)   Area =    29157.96 ( 74.6 %)   Delay =  5056.68 ps  ( 37.1 %)               
+ABC: Path  0 --      13 : 0    6 pi                        A =   0.00  Df =  81.8  -16.6 ps  S = 117.2 ps  Cin =  0.0 ff  Cout =  12.6 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --    2824 : 2    1 sky130_fd_sc_hd__nor2_1   A =   3.75  Df = 230.4  -53.5 ps  S = 125.6 ps  Cin =  2.4 ff  Cout =   2.5 ff  Cmax =  50.4 ff  G =  103  
+ABC: Path  2 --    2825 : 2    1 sky130_fd_sc_hd__and2_4   A =   8.76  Df = 550.4  -92.6 ps  S =  90.1 ps  Cin =  2.4 ff  Cout =   9.4 ff  Cmax = 339.7 ff  G =  376  
+ABC: Path  3 --    2826 : 1    3 sky130_fd_sc_hd__buf_12   A =  20.02  Df = 781.6  -70.5 ps  S = 119.9 ps  Cin =  9.0 ff  Cout =  54.9 ff  Cmax =5000.0 ff  G =  609  
+ABC: Path  4 --    2827 : 2    2 sky130_fd_sc_hd__nor2b_4  A =  13.76  Df =1061.0 -121.1 ps  S = 133.4 ps  Cin =  5.6 ff  Cout =   7.1 ff  Cmax = 154.7 ff  G =  122  
+ABC: Path  5 --    2828 : 1    6 sky130_fd_sc_hd__buf_6    A =  11.26  Df =1318.6 -137.5 ps  S = 134.3 ps  Cin =  4.6 ff  Cout =  36.9 ff  Cmax = 495.3 ff  G =  765  
+ABC: Path  6 --    2829 : 2    4 sky130_fd_sc_hd__nand2_4  A =  11.26  Df =1474.2 -141.0 ps  S = 129.6 ps  Cin =  8.7 ff  Cout =  21.2 ff  Cmax = 334.2 ff  G =  234  
+ABC: Path  7 --    2962 : 1    6 sky130_fd_sc_hd__buf_6    A =  11.26  Df =1736.7 -160.3 ps  S = 116.9 ps  Cin =  4.6 ff  Cout =  31.0 ff  Cmax = 495.3 ff  G =  639  
+ABC: Path  8 --    3013 : 1    6 sky130_fd_sc_hd__buf_6    A =  11.26  Df =1951.4 -176.4 ps  S =  70.6 ps  Cin =  4.6 ff  Cout =  14.8 ff  Cmax = 495.3 ff  G =  302  
+ABC: Path  9 --    3409 : 3    1 sky130_fd_sc_hd__o21bai_1 A =   7.51  Df =2132.2  -82.9 ps  S = 166.8 ps  Cin =  2.1 ff  Cout =   2.4 ff  Cmax =  44.9 ff  G =  110  
+ABC: Path 10 --    3412 : 3    2 sky130_fd_sc_hd__nand3_1  A =   5.00  Df =2334.5 -147.3 ps  S = 164.2 ps  Cin =  2.4 ff  Cout =   4.9 ff  Cmax =  63.2 ff  G =  198  
+ABC: Path 11 --    3413 : 2    3 sky130_fd_sc_hd__nand2_1  A =   3.75  Df =2506.9 -163.1 ps  S = 132.9 ps  Cin =  2.3 ff  Cout =   5.6 ff  Cmax =  93.4 ff  G =  231  
+ABC: Path 12 --    3637 : 3    1 sky130_fd_sc_hd__a21boi_1 A =   7.51  Df =2781.5 -161.4 ps  S = 164.8 ps  Cin =  2.1 ff  Cout =   2.5 ff  Cmax =  44.9 ff  G =  113  
+ABC: Path 13 --    3638 : 3    1 sky130_fd_sc_hd__nand3_1  A =   5.00  Df =2972.4 -224.6 ps  S = 118.7 ps  Cin =  2.4 ff  Cout =   2.5 ff  Cmax =  63.2 ff  G =  103  
+ABC: Path 14 --    3641 : 2    1 sky130_fd_sc_hd__or2_4    A =   8.76  Df =3456.2 -319.5 ps  S =  80.7 ps  Cin =  2.4 ff  Cout =   4.7 ff  Cmax = 326.9 ff  G =  183  
+ABC: Path 15 --    3642 : 2    1 sky130_fd_sc_hd__nor2_2   A =   6.26  Df =3655.6 -449.3 ps  S = 204.4 ps  Cin =  4.4 ff  Cout =   8.9 ff  Cmax =  86.1 ff  G =  197  
+ABC: Path 16 --    3656 : 3    1 sky130_fd_sc_hd__nand3_4  A =  17.52  Df =3864.6 -466.7 ps  S = 168.4 ps  Cin =  8.7 ff  Cout =  17.9 ff  Cmax = 227.1 ff  G =  193  
+ABC: Path 17 --    3657 : 2    2 sky130_fd_sc_hd__nor2_8   A =  20.02  Df =4219.6 -695.4 ps  S = 355.6 ps  Cin = 17.0 ff  Cout =  54.6 ff  Cmax = 270.1 ff  G =  320  
+ABC: Path 18 --    3734 : 2    4 sky130_fd_sc_hd__nand2_2  A =   6.26  Df =4456.5 -773.6 ps  S = 134.2 ps  Cin =  4.4 ff  Cout =  11.9 ff  Cmax = 184.0 ff  G =  258  
+ABC: Path 19 --    8327 : 3    1 sky130_fd_sc_hd__o21ai_1  A =   5.00  Df =4687.1  -16.0 ps  S = 158.5 ps  Cin =  2.3 ff  Cout =   2.5 ff  Cmax =  47.6 ff  G =  106  
+ABC: Path 20 --    8328 : 1    1 sky130_fd_sc_hd__buf_4    A =   7.51  Df =5056.7  -45.9 ps  S = 234.3 ps  Cin =  2.4 ff  Cout =  50.0 ff  Cmax = 353.4 ff  G = 2070  
+ABC: Start-point = pi12 (\u_cache.state [0]).  End-point = po149 (\u_cache.rd_data [4]).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       78
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      801
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:       60
+ABC RESULTS:   sky130_fd_sc_hd__and2_4 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__buf_12 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:      723
+ABC RESULTS:   sky130_fd_sc_hd__buf_4 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_2 cells:      218
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_2 cells:       57
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       77
+ABC RESULTS:   sky130_fd_sc_hd__inv_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2_4 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      631
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand2_4 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       43
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      515
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__nand3_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      925
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:       31
+ABC RESULTS:   sky130_fd_sc_hd__nor2_8 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       69
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:     1244
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       60
+ABC RESULTS:   sky130_fd_sc_hd__or2_4 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:        1
+ABC RESULTS:        internal signals:     2879
+ABC RESULTS:           input signals:     2594
+ABC RESULTS:          output signals:      189
+Removing temp directory.
+Removed 0 unused cells and 2978 unused wires.
+
+10. Executing SPLITNETS pass (splitting up multi-bit signals).
+Removed 0 unused cells and 12 unused wires.
+
+11. Executing HILOMAP pass (mapping to constant drivers).
+
+12. Executing CHECK pass (checking for obvious problems).
+Checking module cache_power_top...
+Found and reported 0 problems.
+
+13. Printing statistics.
+
+=== cache_power_top ===
+
+   Number of wires:               8580
+   Number of wire bits:           8928
+   Number of public wires:        2874
+   Number of public wire bits:    3222
+   Number of ports:                 18
+   Number of port bits:            366
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8566
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21boi_1      19
+     sky130_fd_sc_hd__a21o_1        78
+     sky130_fd_sc_hd__a21oi_1      801
+     sky130_fd_sc_hd__a21oi_2       12
+     sky130_fd_sc_hd__and2_1        60
+     sky130_fd_sc_hd__and2_4         2
+     sky130_fd_sc_hd__buf_12         1
+     sky130_fd_sc_hd__buf_2        723
+     sky130_fd_sc_hd__buf_4         25
+     sky130_fd_sc_hd__buf_6         20
+     sky130_fd_sc_hd__buf_8         72
+     sky130_fd_sc_hd__clkbuf_2     218
+     sky130_fd_sc_hd__clkinv_2      57
+     sky130_fd_sc_hd__conb_1         5
+     sky130_fd_sc_hd__dfrtp_1      304
+     sky130_fd_sc_hd__dfxtp_1     2248
+     sky130_fd_sc_hd__dlclkp_1      11
+     sky130_fd_sc_hd__inv_2         77
+     sky130_fd_sc_hd__inv_4          1
+     sky130_fd_sc_hd__lpflow_inputiso0p_1     68
+     sky130_fd_sc_hd__mux2_1         1
+     sky130_fd_sc_hd__mux2_4         5
+     sky130_fd_sc_hd__mux2i_1       27
+     sky130_fd_sc_hd__mux2i_2        2
+     sky130_fd_sc_hd__mux2i_4        1
+     sky130_fd_sc_hd__nand2_1      631
+     sky130_fd_sc_hd__nand2_2       11
+     sky130_fd_sc_hd__nand2_4        6
+     sky130_fd_sc_hd__nand2b_1      43
+     sky130_fd_sc_hd__nand3_1      515
+     sky130_fd_sc_hd__nand3_2       18
+     sky130_fd_sc_hd__nand3_4        1
+     sky130_fd_sc_hd__nor2_1       925
+     sky130_fd_sc_hd__nor2_2        17
+     sky130_fd_sc_hd__nor2_4        31
+     sky130_fd_sc_hd__nor2_8         1
+     sky130_fd_sc_hd__nor2b_1       51
+     sky130_fd_sc_hd__nor2b_4        1
+     sky130_fd_sc_hd__o21a_1        69
+     sky130_fd_sc_hd__o21ai_1     1244
+     sky130_fd_sc_hd__o21ai_2        4
+     sky130_fd_sc_hd__o21ai_4        1
+     sky130_fd_sc_hd__o21ba_1        1
+     sky130_fd_sc_hd__o21bai_1      61
+     sky130_fd_sc_hd__o21bai_2       4
+     sky130_fd_sc_hd__o21bai_4       1
+     sky130_fd_sc_hd__or2_1         11
+     sky130_fd_sc_hd__or2_2         60
+     sky130_fd_sc_hd__or2_4          3
+     sky130_fd_sc_hd__xnor2_1       16
+     sky130_fd_sc_hd__xnor2_2        1
+
+   Chip area for module '\cache_power_top': 83571.401600
+     of which used for sequential elements: 52610.457600 (62.95%)
+
+14. Executing Verilog backend.
+Dumping module `\cache_power_top'.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 70c1245591, CPU: user 2.13s system 0.10s, MEM: 57.15 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 70% 1x abc (4 sec), 5% 24x opt_expr (0 sec), ...

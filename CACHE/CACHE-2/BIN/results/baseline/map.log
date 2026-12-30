@@ -1,0 +1,1418 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `build/baseline/map.ys' --
+
+1. Executing Liberty frontend: CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+Imported 429 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: CACHE/cache_0/cache0.sv
+Parsing SystemVerilog input from `CACHE/cache_0/cache0.sv' to AST representation.
+Generating RTLIL representation for module `\cache_2way_baseline'.
+Warning: Replacing memory \lru_arr with list of registers. See CACHE/cache_0/cache0.sv:181
+Warning: Replacing memory \valid_arr with list of registers. See CACHE/cache_0/cache0.sv:178
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+
+3.2. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$CACHE/cache_0/cache0.sv:0$129 in module cache_2way_baseline.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_0/cache0.sv:0$129 in module cache_2way_baseline.
+Removed 1 dead cases from process $proc$CACHE/cache_0/cache0.sv:0$124 in module cache_2way_baseline.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_0/cache0.sv:0$124 in module cache_2way_baseline.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_0/cache0.sv:209$103 in module cache_2way_baseline.
+Removed 1 dead cases from process $proc$CACHE/cache_0/cache0.sv:163$61 in module cache_2way_baseline.
+Marked 9 switch rules as full_case in process $proc$CACHE/cache_0/cache0.sv:163$61 in module cache_2way_baseline.
+Removed 1 dead cases from process $proc$CACHE/cache_0/cache0.sv:0$59 in module cache_2way_baseline.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_0/cache0.sv:0$59 in module cache_2way_baseline.
+Removed a total of 4 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 25 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$129'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_0/cache0.sv:41$5_DATA[0:0]$131
+Creating decoders for process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$124'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_0/cache0.sv:37$4_DATA[0:0]$126
+Creating decoders for process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+     1/6: $1$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$115
+     2/6: $1$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_DATA[255:0]$114
+     3/6: $1$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_ADDR[31:0]$113
+     4/6: $1$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$112
+     5/6: $1$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_DATA[24:0]$111
+     6/6: $1$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_ADDR[31:0]$110
+Creating decoders for process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+     1/41: $3$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_ADDR[1:0]$100
+     2/41: $3$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_DATA[0:0]$101
+     3/41: $2$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_ADDR[1:0]$95
+     4/41: $2$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_DATA[0:0]$96
+     5/41: $2$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_DATA[0:0]$98
+     6/41: $2$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_ADDR[1:0]$97
+     7/41: $2$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_ADDR[2:0]$86
+     8/41: $2$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_DATA[0:0]$87
+     9/41: $3$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_DATA[0:0]$85
+    10/41: $2$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_DATA[0:0]$84
+    11/41: $2$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_ADDR[1:0]$83
+    12/41: $1$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_DATA[0:0]$78
+    13/41: $1$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_ADDR[1:0]$77
+    14/41: $1$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_DATA[0:0]$76
+    15/41: $1$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_ADDR[1:0]$75
+    16/41: $1$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_DATA[0:0]$74
+    17/41: $1$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_ADDR[2:0]$73
+    18/41: $1$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_DATA[0:0]$72
+    19/41: $1$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_ADDR[1:0]$71
+    20/41: $0\state[1:0]
+    21/41: $1\si[31:0]
+    22/41: $1\wi[31:0]
+    23/41: $0\lru_arr[3][0:0]
+    24/41: $0\lru_arr[2][0:0]
+    25/41: $0\lru_arr[1][0:0]
+    26/41: $0\lru_arr[0][0:0]
+    27/41: $0\valid_arr[7][0:0]
+    28/41: $0\valid_arr[6][0:0]
+    29/41: $0\valid_arr[5][0:0]
+    30/41: $0\valid_arr[4][0:0]
+    31/41: $0\valid_arr[3][0:0]
+    32/41: $0\valid_arr[2][0:0]
+    33/41: $0\valid_arr[1][0:0]
+    34/41: $0\valid_arr[0][0:0]
+    35/41: $0\mem_resp_data_q[255:0]
+    36/41: $0\miss_size_q[0:0]
+    37/41: $0\miss_byte_off_q[1:0]
+    38/41: $0\miss_word_off_q[2:0]
+    39/41: $0\victim_way_q[0:0]
+    40/41: $0\miss_tag_q[24:0]
+    41/41: $0\miss_index_q[1:0]
+Creating decoders for process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+     1/17: $6\state_n[1:0]
+     2/17: $5\state_n[1:0]
+     3/17: $4\state_n[1:0]
+     4/17: $3\hit[0:0]
+     5/17: $3\resp_valid[0:0]
+     6/17: $3\state_n[1:0]
+     7/17: $2\state_n[1:0]
+     8/17: $2\hit[0:0]
+     9/17: $2\resp_valid[0:0]
+    10/17: $2\rd_data[31:0]
+    11/17: $1\state_n[1:0]
+    12/17: $1\rd_data[31:0]
+    13/17: $1\hit[0:0]
+    14/17: $1\resp_valid[0:0]
+    15/17: $1\req_ready[0:0]
+    16/17: $1\mem_req_addr[31:0]
+    17/17: $1\mem_req_valid[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cache_2way_baseline.$mem2reg_rd$\valid_arr$CACHE/cache_0/cache0.sv:41$5_DATA' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$129'.
+No latch inferred for signal `\cache_2way_baseline.$mem2reg_rd$\valid_arr$CACHE/cache_0/cache0.sv:37$4_DATA' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$124'.
+No latch inferred for signal `\cache_2way_baseline.\req_ready' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\resp_valid' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\hit' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\rd_data' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\mem_req_valid' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\mem_req_addr' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+No latch inferred for signal `\cache_2way_baseline.\state_n' from process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cache_2way_baseline.$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$477' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$478' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$479' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$480' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$481' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+  created $dff cell `$procdff$482' with positive edge clock.
+Creating register for signal `\cache_2way_baseline.\state' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$487' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\miss_index_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$492' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\miss_tag_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$497' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\victim_way_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$502' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\miss_word_off_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$507' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\miss_byte_off_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$512' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\miss_size_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$517' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\mem_resp_data_q' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$522' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\wi' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$527' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\si' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$532' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[0]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$537' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[1]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$542' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[2]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$547' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[3]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$552' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[4]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$557' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[5]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$562' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[6]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$567' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\valid_arr[7]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$572' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\lru_arr[0]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$577' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\lru_arr[1]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$582' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\lru_arr[2]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$587' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.\lru_arr[3]' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$592' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$597' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$602' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$607' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\valid_arr$CACHE/cache_0/cache0.sv:199$7_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$612' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$617' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:202$8_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$622' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_ADDR' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$627' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_baseline.$mem2reg_wr$\lru_arr$CACHE/cache_0/cache0.sv:204$9_DATA' using process `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+  created $adff cell `$procdff$632' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$129'.
+Removing empty process `cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$129'.
+Found and cleaned up 1 empty switch in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$124'.
+Removing empty process `cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$124'.
+Found and cleaned up 1 empty switch in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+Removing empty process `cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:209$103'.
+Found and cleaned up 9 empty switches in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+Removing empty process `cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:163$61'.
+Found and cleaned up 6 empty switches in `\cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+Removing empty process `cache_2way_baseline.$proc$CACHE/cache_0/cache0.sv:0$59'.
+Cleaned up 18 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~82 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~27 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 59 unused cells and 279 unused wires.
+<suppressed ~71 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_baseline...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~171 debug messages>
+Removed a total of 57 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$366.
+    dead port 2/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$384.
+    dead port 2/2 on $mux $procmux$386.
+    dead port 2/2 on $mux $procmux$395.
+    dead port 2/2 on $mux $procmux$397.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$408.
+    dead port 2/2 on $mux $procmux$416.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$432.
+    dead port 2/2 on $mux $procmux$440.
+Removed 15 multiplexer ports.
+<suppressed ~36 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+    Consolidated identical input bits for $mux cell $procmux$153:
+      Old ports: A=256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=256'1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0]
+      New connections: $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [255:1] = { $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] $0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_EN[255:0]$109 [0] }
+    Consolidated identical input bits for $mux cell $procmux$162:
+      Old ports: A=25'0000000000000000000000000, B=25'1111111111111111111111111, Y=$0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0]
+      New connections: $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [24:1] = { $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] $0$memwr$\tag_arr$CACHE/cache_0/cache0.sv:211$10_EN[24:0]$106 [0] }
+    New ctrl vector for $pmux cell $procmux$447: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $auto$opt_reduce.cc:137:opt_pmux$636 \fill_wr_en }
+    New ctrl vector for $pmux cell $procmux$452: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $auto$opt_reduce.cc:137:opt_pmux$638 }
+    New ctrl vector for $pmux cell $procmux$457: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $auto$opt_reduce.cc:137:opt_pmux$640 \fill_wr_en }
+    New ctrl vector for $pmux cell $procmux$462: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $auto$opt_reduce.cc:137:opt_pmux$642 }
+    New ctrl vector for $pmux cell $procmux$467: { $eq$CACHE/cache_0/cache0.sv:92$54_Y $auto$opt_reduce.cc:137:opt_pmux$644 }
+    New ctrl vector for $pmux cell $procmux$472: { $eq$CACHE/cache_0/cache0.sv:92$54_Y $auto$opt_reduce.cc:137:opt_pmux$646 }
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 8 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 0 unused cells and 81 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking cache_2way_baseline.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$592 ($adff) from module cache_2way_baseline (D = $0\lru_arr[3][0:0], Q = \lru_arr[3]).
+Adding EN signal on $procdff$587 ($adff) from module cache_2way_baseline (D = $0\lru_arr[2][0:0], Q = \lru_arr[2]).
+Adding EN signal on $procdff$582 ($adff) from module cache_2way_baseline (D = $0\lru_arr[1][0:0], Q = \lru_arr[1]).
+Adding EN signal on $procdff$577 ($adff) from module cache_2way_baseline (D = $0\lru_arr[0][0:0], Q = \lru_arr[0]).
+Adding EN signal on $procdff$572 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[7]).
+Adding EN signal on $procdff$567 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[6]).
+Adding EN signal on $procdff$562 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[5]).
+Adding EN signal on $procdff$557 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[4]).
+Adding EN signal on $procdff$552 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[3]).
+Adding EN signal on $procdff$547 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[2]).
+Adding EN signal on $procdff$542 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[1]).
+Adding EN signal on $procdff$537 ($adff) from module cache_2way_baseline (D = 1'1, Q = \valid_arr[0]).
+Adding EN signal on $procdff$522 ($adff) from module cache_2way_baseline (D = \mem_resp_data, Q = \mem_resp_data_q).
+Adding EN signal on $procdff$517 ($adff) from module cache_2way_baseline (D = \req_size, Q = \miss_size_q).
+Adding EN signal on $procdff$512 ($adff) from module cache_2way_baseline (D = \req_addr [1:0], Q = \miss_byte_off_q).
+Adding EN signal on $procdff$507 ($adff) from module cache_2way_baseline (D = \req_addr [4:2], Q = \miss_word_off_q).
+Adding EN signal on $procdff$502 ($adff) from module cache_2way_baseline (D = $3$mem2reg_rd$\lru_arr$CACHE/cache_0/cache0.sv:192$6_DATA[0:0]$85, Q = \victim_way_q).
+Adding EN signal on $procdff$497 ($adff) from module cache_2way_baseline (D = \req_addr [31:7], Q = \miss_tag_q).
+Adding EN signal on $procdff$492 ($adff) from module cache_2way_baseline (D = \req_addr [6:5], Q = \miss_index_q).
+Adding EN signal on $procdff$487 ($adff) from module cache_2way_baseline (D = \state_n, Q = \state).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 23 unused cells and 23 unused wires.
+<suppressed ~24 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~4 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.9.23. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port cache_2way_baseline.$auto$proc_memwr.cc:45:proc_memwr$633 (tag_arr).
+Removed top 29 address bits (of 32) from memory init port cache_2way_baseline.$auto$proc_memwr.cc:45:proc_memwr$634 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_baseline.$memrd$\data_arr$CACHE/cache_0/cache0.sv:48$23 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_baseline.$memrd$\data_arr$CACHE/cache_0/cache0.sv:49$26 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_baseline.$memrd$\tag_arr$CACHE/cache_0/cache0.sv:38$12 (tag_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_baseline.$memrd$\tag_arr$CACHE/cache_0/cache0.sv:42$17 (tag_arr).
+Removed top 23 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$31 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$34 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$37 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$40 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$48 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_baseline.$shiftx$CACHE/cache_0/cache0.sv:0$51 ($shiftx).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$eq$CACHE/cache_0/cache0.sv:92$54 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$653 ($ne).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$660 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$662 ($ne).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$651 ($ne).
+Removed top 31 bits (of 32) from port A of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$116 ($sub).
+Removed top 30 bits (of 32) from port Y of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$116 ($sub).
+Removed top 30 bits (of 32) from port A of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$118 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$118 ($sub).
+Removed top 30 bits (of 32) from port A of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$127 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$127 ($sub).
+Converting cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$128 ($add) from unsigned to signed.
+Removed top 28 bits (of 32) from port A of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$128 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$128 ($add).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$128 ($add).
+Removed top 1 bits (of 4) from port A of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$128 ($add).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$139_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$140_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$procmux$141_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$148_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$149_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$procmux$150_CMP0 ($eq).
+Removed top 29 bits (of 32) from mux cell cache_2way_baseline.$procmux$159 ($mux).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$procmux$204_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$procmux$240_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$669 ($ne).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$298_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_baseline.$procmux$308_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$procmux$319_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$671 ($ne).
+Removed top 1 bits (of 2) from mux cell cache_2way_baseline.$procmux$364 ($mux).
+Removed top 2 bits (of 3) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$678 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_2way_baseline.$auto$opt_dff.cc:195:make_patterns_logic$680 ($ne).
+Converting cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$91 ($add) from unsigned to signed.
+Removed top 28 bits (of 32) from port A of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$91 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$91 ($add).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$91 ($add).
+Removed top 1 bits (of 4) from port A of cell cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$91 ($add).
+Removed top 1 bits (of 2) from port Y of cell cache_2way_baseline.$sub$CACHE/cache_0/cache0.sv:0$116 ($sub).
+Removed top 29 bits (of 32) from wire cache_2way_baseline.$0$memwr$\data_arr$CACHE/cache_0/cache0.sv:212$11_ADDR[31:0]$107.
+Removed top 1 bits (of 2) from wire cache_2way_baseline.$5\state_n[1:0].
+Removed top 29 bits (of 32) from wire cache_2way_baseline.$add$CACHE/cache_0/cache0.sv:0$119_Y.
+Removed top 29 bits (of 32) from wire cache_2way_baseline.$mul$CACHE/cache_0/cache0.sv:0$117_Y.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cache_2way_baseline:
+  creating $macc model for $add$CACHE/cache_0/cache0.sv:0$128 ($add).
+  creating $macc model for $add$CACHE/cache_0/cache0.sv:0$91 ($add).
+  creating $macc model for $sub$CACHE/cache_0/cache0.sv:0$116 ($sub).
+  creating $macc model for $sub$CACHE/cache_0/cache0.sv:0$118 ($sub).
+  creating $macc model for $sub$CACHE/cache_0/cache0.sv:0$127 ($sub).
+  merging $macc model for $sub$CACHE/cache_0/cache0.sv:0$118 into $add$CACHE/cache_0/cache0.sv:0$91.
+  creating $alu model for $macc $sub$CACHE/cache_0/cache0.sv:0$127.
+  creating $alu model for $macc $sub$CACHE/cache_0/cache0.sv:0$116.
+  creating $alu model for $macc $add$CACHE/cache_0/cache0.sv:0$128.
+  creating $macc cell for $add$CACHE/cache_0/cache0.sv:0$91: $auto$alumacc.cc:365:replace_macc$729
+  creating $alu model for $procmux$202_CMP0 ($eq): merged with $sub$CACHE/cache_0/cache0.sv:0$127.
+  creating $alu cell for $add$CACHE/cache_0/cache0.sv:0$128: $auto$alumacc.cc:495:replace_alu$730
+  creating $alu cell for $sub$CACHE/cache_0/cache0.sv:0$116: $auto$alumacc.cc:495:replace_alu$733
+  creating $alu cell for $sub$CACHE/cache_0/cache0.sv:0$127, $procmux$202_CMP0: $auto$alumacc.cc:495:replace_alu$736
+  created 3 $alu and 1 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module cache_2way_baseline that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\data_arr$CACHE/cache_0/cache0.sv:49$26 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y }.
+    Found 1 candidates: $memrd$\data_arr$CACHE/cache_0/cache0.sv:48$23
+    Analyzing resource sharing with $memrd$\data_arr$CACHE/cache_0/cache0.sv:48$23 ($memrd):
+      Found 1 activation_patterns using ctrl signal { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y }.
+      Activation pattern for cell $memrd$\data_arr$CACHE/cache_0/cache0.sv:49$26: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y } = 2'11
+      Activation pattern for cell $memrd$\data_arr$CACHE/cache_0/cache0.sv:48$23: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y } = 2'11
+      Size of SAT problem: 2 cells, 21 variables, 44 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y } = 2'11
+  Analyzing resource sharing options for $memrd$\data_arr$CACHE/cache_0/cache0.sv:48$23 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $eq$CACHE/cache_0/cache0.sv:189$79_Y $logic_and$CACHE/cache_0/cache0.sv:114$60_Y }.
+    No candidates found.
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing cache_2way_baseline.data_arr write port 0.
+  Analyzing cache_2way_baseline.tag_arr write port 0.
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\data_arr'[0] in module `\cache_2way_baseline': no output FF found.
+Checking read port `\data_arr'[1] in module `\cache_2way_baseline': no output FF found.
+Checking read port `\tag_arr'[0] in module `\cache_2way_baseline': no output FF found.
+Checking read port `\tag_arr'[1] in module `\cache_2way_baseline': no output FF found.
+Checking read port address `\data_arr'[0] in module `\cache_2way_baseline': no address FF found.
+Checking read port address `\data_arr'[1] in module `\cache_2way_baseline': no address FF found.
+Checking read port address `\tag_arr'[0] in module `\cache_2way_baseline': no address FF found.
+Checking read port address `\tag_arr'[1] in module `\cache_2way_baseline': no address FF found.
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory cache_2way_baseline.data_arr by address:
+Consolidating read ports of memory cache_2way_baseline.tag_arr by address:
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~57 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 1 unused cells and 47 unused wires.
+<suppressed ~2 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \data_arr in module \cache_2way_baseline:
+  created 8 $dff cells and 0 static cells of width 256.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+Mapping memory \tag_arr in module \cache_2way_baseline:
+  created 8 $dff cells and 0 static cells of width 25.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~35 debug messages>
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][2][0]$931.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][2][0]$931.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][1][0]$925.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][1][0]$925.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][2][3]$919.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][2][3]$919.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][2][2]$916.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][2][2]$916.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][1][1]$907.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][1][1]$907.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][2][1]$808.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][2][1]$808.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][2][0]$805.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][2][0]$805.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][1][0]$799.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][1][0]$799.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][2][3]$793.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][2][3]$793.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][2][2]$790.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][2][2]$790.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][1][1]$781.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][1][1]$781.
+    dead port 1/8 on $pmux $procmux$134.
+    dead port 2/8 on $pmux $procmux$134.
+    dead port 3/8 on $pmux $procmux$134.
+    dead port 4/8 on $pmux $procmux$134.
+    dead port 5/8 on $pmux $procmux$143.
+    dead port 6/8 on $pmux $procmux$143.
+    dead port 7/8 on $pmux $procmux$143.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][2][1]$934.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][2][1]$934.
+Removed 31 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+    Consolidated identical input bits for $mux cell $procmux$467:
+      Old ports: A={ \miss_tag_q \miss_index_q 5'00000 }, B=0, Y=\mem_req_addr
+      New ports: A={ \miss_tag_q \miss_index_q }, B=27'000000000000000000000000000, Y=\mem_req_addr [31:5]
+      New connections: \mem_req_addr [4:0] = 5'00000
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 1 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 0 unused cells and 78 unused wires.
+<suppressed ~1 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\tag_arr[7]$899 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[7]).
+Adding EN signal on $memory\tag_arr[6]$897 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[6]).
+Adding EN signal on $memory\tag_arr[5]$895 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[5]).
+Adding EN signal on $memory\tag_arr[4]$893 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[4]).
+Adding EN signal on $memory\tag_arr[3]$891 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[3]).
+Adding EN signal on $memory\tag_arr[2]$889 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[2]).
+Adding EN signal on $memory\tag_arr[1]$887 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[1]).
+Adding EN signal on $memory\tag_arr[0]$885 ($dff) from module cache_2way_baseline (D = \miss_tag_q, Q = \tag_arr[0]).
+Adding EN signal on $memory\data_arr[7]$773 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[7]).
+Adding EN signal on $memory\data_arr[6]$771 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[6]).
+Adding EN signal on $memory\data_arr[5]$769 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[5]).
+Adding EN signal on $memory\data_arr[4]$767 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[4]).
+Adding EN signal on $memory\data_arr[3]$765 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[3]).
+Adding EN signal on $memory\data_arr[2]$763 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[2]).
+Adding EN signal on $memory\data_arr[1]$761 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[1]).
+Adding EN signal on $memory\data_arr[0]$759 ($dff) from module cache_2way_baseline (D = \mem_resp_data_q, Q = \data_arr[0]).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_baseline..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_baseline.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: <yosys-share>/techmap.v
+Parsing Verilog input from `<yosys-share>/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:d52fb5c79053939d5dc2a6fa996717194549edb4$paramod$958f67b8481f0085798c73d1b2b5ba0ce4c14c1f\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { $auto$rtlil.cc:2779:Not$754 2'00 } (3 bits, signed)
+  sub \miss_index_q (2 bits, unsigned)
+  add 3'011 (3 bits, unsigned)
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$b3b6ac92d800c6f07aa48f510f923d86a674e5a7\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$8fabc56b80a569262acfc42757a02ca0b8e91278\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~886 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_baseline.
+<suppressed ~2708 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_baseline'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_baseline..
+Removed 1752 unused cells and 403 unused wires.
+<suppressed ~1753 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `cache_2way_baseline'. Setting top module to cache_2way_baseline.
+
+4.23.1. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+
+4.23.2. Analyzing design hierarchy..
+Top module:  \cache_2way_baseline
+Removed 0 unused modules.
+
+4.24. Printing statistics.
+
+=== cache_2way_baseline ===
+
+   Number of wires:                242
+   Number of wire bits:           8800
+   Number of public wires:          73
+   Number of public wire bits:    3714
+   Number of ports:                 14
+   Number of port bits:            362
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5554
+     $_AND_                        156
+     $_DFFE_PN0P_                  304
+     $_DFFE_PP_                   2248
+     $_MUX_                       2626
+     $_NOT_                         34
+     $_OR_                         136
+     $_XOR_                         50
+
+4.25. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_baseline...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_baseline...
+Found and reported 0 problems.
+
+6. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\cache_2way_baseline':
+  mapped 304 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 2248 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\cache_2way_baseline' to `<abc-temp-dir>/input.blif'..
+Extracted 5554 gates and 8401 wires to a netlist network with 2845 inputs and 2681 outputs.
+
+7.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -X sky130_fd_sc_hd__or4_* -X sky130_fd_sc_hd__or3_* -X sky130_fd_sc_hd__and4_* -X sky130_fd_sc_hd__and3_* -X sky130_fd_sc_hd__lpflow_* -w ./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.18 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_sram_2kbyte_1rw1r_32x512_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__ss_100C_1v60" from "./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib" has 295 cells (88 skipped: 63 seq; 13 tri-state; 12 no func; 46 dont_use).  Time =     0.23 sec
+ABC: Memory =   19.89 MB. Time =     0.23 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v ./scripts/abc.constr 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__buf_2".
+ABC: Setting output load to be 50.000000.
+ABC: + source ./scripts/speed.abc 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: WireLoad = "none"  Gates =   9315 ( 45.4 %)   Cap = 14.9 ff ( 15.9 %)   Area =    64324.19 ( 50.6 %)   Delay =  5223.56 ps  ( 11.7 %)               
+ABC: Path  0 --    2509 : 0    5 pi                       A =   0.00  Df = 101.8  -23.8 ps  S = 142.5 ps  Cin =  0.0 ff  Cout =  16.2 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --    9914 : 1    6 sky130_fd_sc_hd__buf_6   A =  11.26  Df = 309.5   -6.5 ps  S =  67.8 ps  Cin =  4.6 ff  Cout =  13.8 ff  Cmax = 495.3 ff  G =  287  
+ABC: Path  2 --   10105 : 1    6 sky130_fd_sc_hd__buf_6   A =  11.26  Df = 503.8  -25.1 ps  S =  62.0 ps  Cin =  4.6 ff  Cout =  11.8 ff  Cmax = 495.3 ff  G =  245  
+ABC: Path  3 --   10225 : 3    1 sky130_fd_sc_hd__or3b_4  A =  11.26  Df =1244.4 -418.2 ps  S = 118.0 ps  Cin =  2.1 ff  Cout =   4.5 ff  Cmax = 304.0 ff  G =  207  
+ABC: Path  4 --   10227 : 4    1 sky130_fd_sc_hd__nand4_2 A =  12.51  Df =1408.1 -124.7 ps  S = 160.2 ps  Cin =  4.4 ff  Cout =   4.5 ff  Cmax =  87.0 ff  G =  101  
+ABC: Path  5 --   10228 : 2    3 sky130_fd_sc_hd__xnor2_1 A =   8.76  Df =1699.8   -0.8 ps  S = 412.7 ps  Cin =  4.4 ff  Cout =   9.4 ff  Cmax =  40.3 ff  G =  204  
+ABC: Path  6 --   10253 : 4    1 sky130_fd_sc_hd__nor4_2  A =  12.51  Df =2173.7 -242.6 ps  S = 296.7 ps  Cin =  4.3 ff  Cout =   2.4 ff  Cmax =  36.6 ff  G =   54  
+ABC: Path  7 --   10277 : 4    2 sky130_fd_sc_hd__nand4_1 A =   6.26  Df =2495.8 -208.8 ps  S = 225.6 ps  Cin =  2.3 ff  Cout =   5.1 ff  Cmax =  48.5 ff  G =  206  
+ABC: Path  8 --   10341 : 4    6 sky130_fd_sc_hd__or4b_4  A =  13.76  Df =3667.9 -824.8 ps  S = 212.5 ps  Cin =  2.2 ff  Cout =  22.3 ff  Cmax = 336.0 ff  G =  981  
+ABC: Path  9 --   10344 : 3    5 sky130_fd_sc_hd__a21oi_4 A =  16.27  Df =4028.1 -724.6 ps  S = 253.0 ps  Cin =  8.8 ff  Cout =  14.7 ff  Cmax = 138.3 ff  G =  158  
+ABC: Path 10 --   10345 : 3    4 sky130_fd_sc_hd__mux2i_1 A =  10.01  Df =4401.6 -604.6 ps  S = 425.2 ps  Cin =  3.1 ff  Cout =   9.7 ff  Cmax =  39.4 ff  G =  302  
+ABC: Path 11 --   10355 : 3    1 sky130_fd_sc_hd__mux2_4  A =  15.01  Df =4951.2  -45.1 ps  S =  84.6 ps  Cin =  3.3 ff  Cout =   4.8 ff  Cmax = 339.7 ff  G =  142  
+ABC: Path 12 --   10356 : 1    1 sky130_fd_sc_hd__buf_6   A =  11.26  Df =5223.6  -54.8 ps  S = 172.7 ps  Cin =  4.6 ff  Cout =  50.0 ff  Cmax = 495.3 ff  G = 1079  
+ABC: Start-point = pi2508 (\req_addr [5]).  End-point = po1842 ($auto$rtlil.cc:3025:MuxGate$15298).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      287
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:      132
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:      297
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:      135
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       85
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__and2_4 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__and4b_4 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:      371
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:      139
+ABC RESULTS:   sky130_fd_sc_hd__buf_4 cells:       31
+ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:     3636
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:     2521
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__mux2_4 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      164
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      365
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      144
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:      117
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       55
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nand4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       93
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_8 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:      111
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__or3b_4 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__or4b_4 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       12
+ABC RESULTS:        internal signals:     2875
+ABC RESULTS:           input signals:     2845
+ABC RESULTS:          output signals:     2681
+Removing temp directory.
+Removed 0 unused cells and 5714 unused wires.
+
+8. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+9. Executing HILOMAP pass (mapping to constant drivers).
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_baseline...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== cache_2way_baseline ===
+
+   Number of wires:              11823
+   Number of wire bits:          12171
+   Number of public wires:        2632
+   Number of public wire bits:    2980
+   Number of ports:                 14
+   Number of port bits:            362
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11872
+     sky130_fd_sc_hd__a2111oi_0      6
+     sky130_fd_sc_hd__a211o_1        6
+     sky130_fd_sc_hd__a211oi_1      41
+     sky130_fd_sc_hd__a21bo_2        1
+     sky130_fd_sc_hd__a21boi_0       3
+     sky130_fd_sc_hd__a21o_1         2
+     sky130_fd_sc_hd__a21oi_1      287
+     sky130_fd_sc_hd__a21oi_4        1
+     sky130_fd_sc_hd__a221o_1        7
+     sky130_fd_sc_hd__a221oi_1     132
+     sky130_fd_sc_hd__a221oi_2       1
+     sky130_fd_sc_hd__a222oi_1     297
+     sky130_fd_sc_hd__a22o_1         9
+     sky130_fd_sc_hd__a22oi_1      135
+     sky130_fd_sc_hd__a2bb2oi_1      3
+     sky130_fd_sc_hd__a311oi_1      24
+     sky130_fd_sc_hd__a31o_1        13
+     sky130_fd_sc_hd__a31oi_1       85
+     sky130_fd_sc_hd__a32o_1         3
+     sky130_fd_sc_hd__a32oi_1       20
+     sky130_fd_sc_hd__a41o_1        11
+     sky130_fd_sc_hd__a41oi_1        9
+     sky130_fd_sc_hd__and2_0         2
+     sky130_fd_sc_hd__and2_1        48
+     sky130_fd_sc_hd__and2_4         2
+     sky130_fd_sc_hd__and3b_1        9
+     sky130_fd_sc_hd__and4b_1       10
+     sky130_fd_sc_hd__and4b_4        4
+     sky130_fd_sc_hd__buf_1        371
+     sky130_fd_sc_hd__buf_2        139
+     sky130_fd_sc_hd__buf_4         31
+     sky130_fd_sc_hd__buf_6          9
+     sky130_fd_sc_hd__clkbuf_1    3636
+     sky130_fd_sc_hd__clkbuf_2      12
+     sky130_fd_sc_hd__conb_1         5
+     sky130_fd_sc_hd__dfrtp_1      304
+     sky130_fd_sc_hd__dfxtp_1     2248
+     sky130_fd_sc_hd__inv_1         27
+     sky130_fd_sc_hd__mux2_1      2521
+     sky130_fd_sc_hd__mux2_2         5
+     sky130_fd_sc_hd__mux2_4         4
+     sky130_fd_sc_hd__mux2i_1       21
+     sky130_fd_sc_hd__mux4_2       164
+     sky130_fd_sc_hd__nand2_1      365
+     sky130_fd_sc_hd__nand2b_1      13
+     sky130_fd_sc_hd__nand3_1      144
+     sky130_fd_sc_hd__nand3b_1     117
+     sky130_fd_sc_hd__nand3b_2       1
+     sky130_fd_sc_hd__nand4_1       55
+     sky130_fd_sc_hd__nand4_2        2
+     sky130_fd_sc_hd__nand4b_1       5
+     sky130_fd_sc_hd__nand4bb_1      1
+     sky130_fd_sc_hd__nor2_1        93
+     sky130_fd_sc_hd__nor2_2         8
+     sky130_fd_sc_hd__nor2_4         1
+     sky130_fd_sc_hd__nor2_8         1
+     sky130_fd_sc_hd__nor2b_1        4
+     sky130_fd_sc_hd__nor2b_2        1
+     sky130_fd_sc_hd__nor3_1        32
+     sky130_fd_sc_hd__nor3b_1       13
+     sky130_fd_sc_hd__nor4_1        18
+     sky130_fd_sc_hd__nor4_2         3
+     sky130_fd_sc_hd__nor4b_1        8
+     sky130_fd_sc_hd__nor4bb_1       2
+     sky130_fd_sc_hd__o2111ai_1      5
+     sky130_fd_sc_hd__o211a_1        1
+     sky130_fd_sc_hd__o211ai_1      11
+     sky130_fd_sc_hd__o21a_1         2
+     sky130_fd_sc_hd__o21ai_0      111
+     sky130_fd_sc_hd__o21ai_1       44
+     sky130_fd_sc_hd__o21bai_1       5
+     sky130_fd_sc_hd__o221a_2        1
+     sky130_fd_sc_hd__o221ai_1       2
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1       19
+     sky130_fd_sc_hd__o22ai_2        1
+     sky130_fd_sc_hd__o31a_1         2
+     sky130_fd_sc_hd__o31ai_1        3
+     sky130_fd_sc_hd__o32ai_1       11
+     sky130_fd_sc_hd__o32ai_2        3
+     sky130_fd_sc_hd__or2_2         11
+     sky130_fd_sc_hd__or3b_1        18
+     sky130_fd_sc_hd__or3b_2        22
+     sky130_fd_sc_hd__or3b_4        13
+     sky130_fd_sc_hd__or4b_4         4
+     sky130_fd_sc_hd__xnor2_1       15
+     sky130_fd_sc_hd__xor2_1        12
+
+   Chip area for module '\cache_2way_baseline': 116953.417600
+     of which used for sequential elements: 52610.457600 (44.98%)
+
+12. Executing Verilog backend.
+Dumping module `\cache_2way_baseline'.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: ceec488d99, CPU: user 1.67s system 0.19s, MEM: 64.00 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 66% 1x abc (3 sec), 5% 6x clean (0 sec), ...

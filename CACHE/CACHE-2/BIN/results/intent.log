@@ -1,0 +1,8 @@
+Project checks only. Actual power transitions and physical mapping need a power-aware tool.
+PASS tt ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS ss ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS ff ICG, active-high clamp-0 function, I/O buffer, inverter, NAND and PVT metadata
+PASS cache_power.upf Tcl parsing, wrapper, supplies, domain, controls, isolation, two PST rows
+PASS OpenLEC subset. Commands outside its parser: upf_version, create_supply_port, connect_supply_net, create_supply_set, create_power_switch, use_interface_cell, add_port_state, create_pst, add_pst_state
+PASS cache_external.upf Tcl parsing, wrapper, supplies, domain, controls, isolation, two PST rows
+PASS OpenLEC subset. Commands outside its parser: upf_version, create_supply_port, connect_supply_net, create_supply_set, use_interface_cell, add_port_state, create_pst, add_pst_state

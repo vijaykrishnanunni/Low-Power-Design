@@ -1,0 +1,16 @@
+read_liberty -lib -ignore_miss_func -ignore_miss_dir CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+read_verilog -sv  CACHE/cache_1/cache_cg_opiso/cache_2way_clock_gated_oi.sv
+hierarchy -check -top cache_2way_clock_gated_oi
+synth -top cache_2way_clock_gated_oi -flatten -noabc
+check -assert
+clockgate -pos sky130_fd_sc_hd__dlclkp_1 GATE:CLK:GCLK -min_net_size 2
+dfflibmap -dont_use sky130_fd_sc_hd__edf* -liberty CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+abc  -script scripts/speed.abc -dont_use sky130_fd_sc_hd__or4_* -dont_use sky130_fd_sc_hd__or3_* -dont_use sky130_fd_sc_hd__and4_* -dont_use sky130_fd_sc_hd__and3_* -dont_use sky130_fd_sc_hd__lpflow_* -liberty CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib -constr scripts/abc.constr
+clean -purge
+delete t:$scopeinfo
+splitnets
+clean -purge
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+check -mapped -assert
+stat -liberty CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+write_verilog -noattr -noexpr -nodec build/oi/mapped.v

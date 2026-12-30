@@ -1,0 +1,1411 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `build/icg/map.ys' --
+
+1. Executing Liberty frontend: CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+Imported 429 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: CACHE/cache_1/cache_cg/cache_icg_rtl.sv
+Parsing SystemVerilog input from `CACHE/cache_1/cache_cg/cache_icg_rtl.sv' to AST representation.
+Generating RTLIL representation for module `\icg_latched'.
+Generating RTLIL representation for module `\cache_2way_clock_gated_icg'.
+Warning: Replacing memory \lru_arr with list of registers. See CACHE/cache_1/cache_cg/cache_icg_rtl.sv:312
+Warning: Replacing memory \valid_arr with list of registers. See CACHE/cache_1/cache_cg/cache_icg_rtl.sv:301
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+Used module:     \icg_latched
+
+3.2. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+Used module:     \icg_latched
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+Used module:     \icg_latched
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+Used module:     \icg_latched
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132 in module cache_2way_clock_gated_icg.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132 in module cache_2way_clock_gated_icg.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127 in module cache_2way_clock_gated_icg.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127 in module cache_2way_clock_gated_icg.
+Marked 5 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94 in module cache_2way_clock_gated_icg.
+Marked 2 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84 in module cache_2way_clock_gated_icg.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:289$82 in module cache_2way_clock_gated_icg.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75 in module cache_2way_clock_gated_icg.
+Marked 2 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75 in module cache_2way_clock_gated_icg.
+Marked 1 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:261$73 in module cache_2way_clock_gated_icg.
+Removed 1 dead cases from process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71 in module cache_2way_clock_gated_icg.
+Marked 6 switch rules as full_case in process $proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71 in module cache_2way_clock_gated_icg.
+Removed a total of 4 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 26 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+Found async reset \rst_n in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+Found async reset \rst_n in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:289$82'.
+Found async reset \rst_n in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+Found async reset \rst_n in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:261$73'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~14 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:62$6_DATA[0:0]$134
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127'.
+     1/1: $1$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:58$5_DATA[0:0]$129
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+     1/15: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_ADDR[1:0]$109
+     2/15: $3$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_DATA[0:0]$110
+     3/15: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_ADDR[1:0]$104
+     4/15: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_DATA[0:0]$105
+     5/15: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_DATA[0:0]$107
+     6/15: $2$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_ADDR[1:0]$106
+     7/15: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_DATA[0:0]$103
+     8/15: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_ADDR[1:0]$102
+     9/15: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_DATA[0:0]$101
+    10/15: $1$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_ADDR[1:0]$100
+    11/15: $1\li[31:0]
+    12/15: $0\lru_arr[3][0:0]
+    13/15: $0\lru_arr[2][0:0]
+    14/15: $0\lru_arr[1][0:0]
+    15/15: $0\lru_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+     1/12: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:304$8_ADDR[2:0]$88
+     2/12: $1$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:304$8_DATA[0:0]$89
+     3/12: $1\si[31:0]
+     4/12: $1\wi[31:0]
+     5/12: $0\valid_arr[7][0:0]
+     6/12: $0\valid_arr[6][0:0]
+     7/12: $0\valid_arr[5][0:0]
+     8/12: $0\valid_arr[4][0:0]
+     9/12: $0\valid_arr[3][0:0]
+    10/12: $0\valid_arr[2][0:0]
+    11/12: $0\valid_arr[1][0:0]
+    12/12: $0\valid_arr[0][0:0]
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:289$82'.
+     1/1: $0\mem_resp_data_q[255:0]
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+     1/9: $2$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:281$7_DATA[0:0]$81
+     2/9: $0\miss_size_q[0:0]
+     3/9: $0\miss_byte_off_q[1:0]
+     4/9: $0\miss_word_off_q[2:0]
+     5/9: $0\victim_way_q[0:0]
+     6/9: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:281$7_DATA[0:0]$80
+     7/9: $1$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:281$7_ADDR[1:0]$79
+     8/9: $0\miss_tag_q[24:0]
+     9/9: $0\miss_index_q[1:0]
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:261$73'.
+     1/1: $0\state[1:0]
+Creating decoders for process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+     1/17: $6\state_n[1:0]
+     2/17: $5\state_n[1:0]
+     3/17: $4\state_n[1:0]
+     4/17: $3\hit[0:0]
+     5/17: $3\resp_valid[0:0]
+     6/17: $3\state_n[1:0]
+     7/17: $2\state_n[1:0]
+     8/17: $2\hit[0:0]
+     9/17: $2\resp_valid[0:0]
+    10/17: $2\rd_data[31:0]
+    11/17: $1\state_n[1:0]
+    12/17: $1\rd_data[31:0]
+    13/17: $1\hit[0:0]
+    14/17: $1\resp_valid[0:0]
+    15/17: $1\req_ready[0:0]
+    16/17: $1\mem_req_addr[31:0]
+    17/17: $1\mem_req_valid[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cache_2way_clock_gated_icg.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:62$6_DATA' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.$mem2reg_rd$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:58$5_DATA' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\req_ready' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\resp_valid' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\hit' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\rd_data' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\mem_req_valid' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\mem_req_addr' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+No latch inferred for signal `\cache_2way_clock_gated_icg.\state_n' from process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\tag_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:324$11_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$403' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\tag_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:324$11_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$404' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\tag_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:324$11_EN' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$405' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:325$12_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$406' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:325$12_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$407' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.$memwr$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:325$12_EN' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+  created $dff cell `$procdff$408' with positive edge clock.
+Creating register for signal `\cache_2way_clock_gated_icg.\li' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$413' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\lru_arr[0]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$418' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\lru_arr[1]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$423' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\lru_arr[2]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$428' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\lru_arr[3]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$433' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$438' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:316$9_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$443' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$448' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:318$10_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+  created $adff cell `$procdff$453' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\wi' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$458' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\si' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$463' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[0]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$468' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[1]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$473' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[2]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$478' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[3]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$483' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[4]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$488' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[5]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$493' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[6]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$498' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\valid_arr[7]' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$503' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:304$8_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$508' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_wr$\valid_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:304$8_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+  created $adff cell `$procdff$513' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\mem_resp_data_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:289$82'.
+  created $adff cell `$procdff$518' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\miss_index_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$523' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\miss_tag_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$528' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\victim_way_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$533' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\miss_word_off_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$538' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\miss_byte_off_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$543' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\miss_size_q' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$548' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:281$7_ADDR' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$553' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.$mem2reg_rd$\lru_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:281$7_DATA' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+  created $adff cell `$procdff$558' with positive edge clock and positive level reset.
+Creating register for signal `\cache_2way_clock_gated_icg.\state' using process `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:261$73'.
+  created $adff cell `$procdff$563' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$132'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$127'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:323$112'.
+Found and cleaned up 4 empty switches in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:309$94'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:297$84'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:289$82'.
+Found and cleaned up 1 empty switch in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:269$75'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:261$73'.
+Found and cleaned up 6 empty switches in `\cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+Removing empty process `cache_2way_clock_gated_icg.$proc$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$71'.
+Cleaned up 14 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~84 debug messages>
+Optimizing module icg_latched.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module icg_latched.
+<suppressed ~5 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~27 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 61 unused cells and 251 unused wires.
+<suppressed ~74 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_clock_gated_icg...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~174 debug messages>
+Removed a total of 58 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$284.
+    dead port 2/2 on $mux $procmux$292.
+    dead port 2/2 on $mux $procmux$294.
+    dead port 2/2 on $mux $procmux$301.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$312.
+    dead port 2/2 on $mux $procmux$321.
+    dead port 2/2 on $mux $procmux$323.
+    dead port 2/2 on $mux $procmux$332.
+    dead port 2/2 on $mux $procmux$334.
+    dead port 2/2 on $mux $procmux$342.
+    dead port 2/2 on $mux $procmux$350.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$366.
+Removed 14 multiplexer ports.
+<suppressed ~24 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+    New ctrl vector for $pmux cell $procmux$373: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y $auto$opt_reduce.cc:137:opt_pmux$572 \fill_wr_en }
+    New ctrl vector for $pmux cell $procmux$378: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y $auto$opt_reduce.cc:137:opt_pmux$574 }
+    New ctrl vector for $pmux cell $procmux$383: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y $auto$opt_reduce.cc:137:opt_pmux$576 \fill_wr_en }
+    New ctrl vector for $pmux cell $procmux$388: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y $auto$opt_reduce.cc:137:opt_pmux$578 }
+    New ctrl vector for $pmux cell $procmux$393: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:141$66_Y $auto$opt_reduce.cc:137:opt_pmux$580 }
+    New ctrl vector for $pmux cell $procmux$398: { $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:141$66_Y $auto$opt_reduce.cc:137:opt_pmux$582 }
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 6 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 0 unused cells and 79 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking cache_2way_clock_gated_icg.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+    Circuit seems to be self-resetting.
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$503 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[7]).
+Adding EN signal on $procdff$498 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[6]).
+Adding EN signal on $procdff$493 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[5]).
+Adding EN signal on $procdff$488 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[4]).
+Adding EN signal on $procdff$483 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[3]).
+Adding EN signal on $procdff$478 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[2]).
+Adding EN signal on $procdff$473 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[1]).
+Adding EN signal on $procdff$468 ($adff) from module cache_2way_clock_gated_icg (D = 1'1, Q = \valid_arr[0]).
+Adding EN signal on $procdff$433 ($adff) from module cache_2way_clock_gated_icg (D = $0\lru_arr[3][0:0], Q = \lru_arr[3]).
+Adding EN signal on $procdff$428 ($adff) from module cache_2way_clock_gated_icg (D = $0\lru_arr[2][0:0], Q = \lru_arr[2]).
+Adding EN signal on $procdff$423 ($adff) from module cache_2way_clock_gated_icg (D = $0\lru_arr[1][0:0], Q = \lru_arr[1]).
+Adding EN signal on $procdff$418 ($adff) from module cache_2way_clock_gated_icg (D = $0\lru_arr[0][0:0], Q = \lru_arr[0]).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~4 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.9.23. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port cache_2way_clock_gated_icg.$auto$proc_memwr.cc:45:proc_memwr$564 (tag_arr).
+Removed top 29 address bits (of 32) from memory init port cache_2way_clock_gated_icg.$auto$proc_memwr.cc:45:proc_memwr$565 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_clock_gated_icg.$memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:69$24 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_clock_gated_icg.$memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:70$27 (data_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_clock_gated_icg.$memrd$\tag_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:59$13 (tag_arr).
+Removed top 29 address bits (of 32) from memory read port cache_2way_clock_gated_icg.$memrd$\tag_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:63$18 (tag_arr).
+Removed top 29 bits (of 32) from port A of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15 ($add).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15 ($add).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$597 ($ne).
+Removed top 23 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$32 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$35 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$38 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$41 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$49 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$shiftx$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$52 ($shiftx).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$604 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:141$66 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$595 ($ne).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93 ($add).
+Removed top 29 bits (of 32) from port A of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93 ($add).
+Removed top 29 bits (of 32) from port B of cell cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93 ($add).
+Removed top 31 bits (of 32) from port A of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119 ($sub).
+Removed top 31 bits (of 32) from port Y of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119 ($sub).
+Removed top 30 bits (of 32) from port A of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$121 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$121 ($sub).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$606 ($ne).
+Removed top 30 bits (of 32) from port A of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130 ($sub).
+Removed top 29 bits (of 32) from port Y of cell cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130 ($sub).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$142_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$143_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$144_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$151_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$152_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$153_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$procmux$205_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$procmux$212_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$250_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$257_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$procmux$265_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$613 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$615 ($ne).
+Removed top 1 bits (of 2) from mux cell cache_2way_clock_gated_icg.$procmux$290 ($mux).
+Removed top 2 bits (of 3) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$622 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_2way_clock_gated_icg.$auto$opt_dff.cc:195:make_patterns_logic$624 ($ne).
+Removed top 1 bits (of 2) from wire cache_2way_clock_gated_icg.$5\state_n[1:0].
+Removed top 29 bits (of 32) from wire cache_2way_clock_gated_icg.$add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$131_Y.
+Removed top 29 bits (of 32) from wire cache_2way_clock_gated_icg.$mul$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$120_Y.
+Removed top 31 bits (of 32) from wire cache_2way_clock_gated_icg.$sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119_Y.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cache_2way_clock_gated_icg:
+  creating $macc model for $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15 ($add).
+  creating $macc model for $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93 ($add).
+  creating $macc model for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119 ($sub).
+  creating $macc model for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$121 ($sub).
+  creating $macc model for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130 ($sub).
+  merging $macc model for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$121 into $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93.
+  creating $alu model for $macc $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130.
+  creating $alu model for $macc $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119.
+  creating $alu model for $macc $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15.
+  creating $macc cell for $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$93: $auto$alumacc.cc:365:replace_macc$631
+  creating $alu model for $procmux$186_CMP0 ($eq): merged with $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130.
+  creating $alu cell for $add$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$15: $auto$alumacc.cc:495:replace_alu$632
+  creating $alu cell for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$119: $auto$alumacc.cc:495:replace_alu$635
+  creating $alu cell for $sub$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:0$130, $procmux$186_CMP0: $auto$alumacc.cc:495:replace_alu$638
+  created 3 $alu and 1 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module cache_2way_clock_gated_icg that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:70$27 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y }.
+    Found 1 candidates: $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:69$24
+    Analyzing resource sharing with $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:69$24 ($memrd):
+      Found 1 activation_patterns using ctrl signal { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y }.
+      Activation pattern for cell $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:70$27: { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y } = 2'11
+      Activation pattern for cell $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:69$24: { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y } = 2'11
+      Size of SAT problem: 2 cells, 21 variables, 44 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y } = 2'11
+  Analyzing resource sharing options for $memrd$\data_arr$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:69$24 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:213$72_Y $eq$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:119$55_Y }.
+    No candidates found.
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing cache_2way_clock_gated_icg.data_arr write port 0.
+  Analyzing cache_2way_clock_gated_icg.tag_arr write port 0.
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\data_arr'[0] in module `\cache_2way_clock_gated_icg': no output FF found.
+Checking read port `\data_arr'[1] in module `\cache_2way_clock_gated_icg': no output FF found.
+Checking read port `\tag_arr'[0] in module `\cache_2way_clock_gated_icg': no output FF found.
+Checking read port `\tag_arr'[1] in module `\cache_2way_clock_gated_icg': no output FF found.
+Checking read port address `\data_arr'[0] in module `\cache_2way_clock_gated_icg': no address FF found.
+Checking read port address `\data_arr'[1] in module `\cache_2way_clock_gated_icg': no address FF found.
+Checking read port address `\tag_arr'[0] in module `\cache_2way_clock_gated_icg': no address FF found.
+Checking read port address `\tag_arr'[1] in module `\cache_2way_clock_gated_icg': no address FF found.
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory cache_2way_clock_gated_icg.data_arr by address:
+Consolidating read ports of memory cache_2way_clock_gated_icg.tag_arr by address:
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~49 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 1 unused cells and 39 unused wires.
+<suppressed ~2 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \data_arr in module \cache_2way_clock_gated_icg:
+  created 8 $dff cells and 0 static cells of width 256.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+Mapping memory \tag_arr in module \cache_2way_clock_gated_icg:
+  created 8 $dff cells and 0 static cells of width 25.
+  read interface: 0 $dff and 14 $mux cells.
+  write interface: 8 write mux blocks.
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~35 debug messages>
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][2][0]$817.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][2][0]$817.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][1][0]$811.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][1][0]$811.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][2][3]$805.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][2][3]$805.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][2][2]$802.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][2][2]$802.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[0][1][1]$793.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[0][1][1]$793.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][2][1]$710.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][2][1]$710.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][2][0]$707.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][2][0]$707.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[1][1][0]$701.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[1][1][0]$701.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][2][3]$695.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][2][3]$695.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][2][2]$692.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][2][2]$692.
+    dead port 1/2 on $mux $memory\data_arr$rdmux[0][1][1]$683.
+    dead port 2/2 on $mux $memory\data_arr$rdmux[0][1][1]$683.
+    dead port 1/8 on $pmux $procmux$137.
+    dead port 2/8 on $pmux $procmux$137.
+    dead port 3/8 on $pmux $procmux$137.
+    dead port 4/8 on $pmux $procmux$137.
+    dead port 5/8 on $pmux $procmux$146.
+    dead port 6/8 on $pmux $procmux$146.
+    dead port 7/8 on $pmux $procmux$146.
+    dead port 1/2 on $mux $memory\tag_arr$rdmux[1][2][1]$820.
+    dead port 2/2 on $mux $memory\tag_arr$rdmux[1][2][1]$820.
+Removed 31 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+    Consolidated identical input bits for $mux cell $procmux$393:
+      Old ports: A={ \miss_tag_q \miss_index_q 5'00000 }, B=0, Y=\mem_req_addr
+      New ports: A={ \miss_tag_q \miss_index_q }, B=27'000000000000000000000000000, Y=\mem_req_addr [31:5]
+      New connections: \mem_req_addr [4:0] = 5'00000
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 1 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 0 unused cells and 70 unused wires.
+<suppressed ~1 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\tag_arr[7]$785 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[7]).
+Adding EN signal on $memory\tag_arr[6]$783 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[6]).
+Adding EN signal on $memory\tag_arr[5]$781 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[5]).
+Adding EN signal on $memory\tag_arr[4]$779 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[4]).
+Adding EN signal on $memory\tag_arr[3]$777 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[3]).
+Adding EN signal on $memory\tag_arr[2]$775 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[2]).
+Adding EN signal on $memory\tag_arr[1]$773 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[1]).
+Adding EN signal on $memory\tag_arr[0]$771 ($dff) from module cache_2way_clock_gated_icg (D = \miss_tag_q, Q = \tag_arr[0]).
+Adding EN signal on $memory\data_arr[7]$675 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[7]).
+Adding EN signal on $memory\data_arr[6]$673 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[6]).
+Adding EN signal on $memory\data_arr[5]$671 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[5]).
+Adding EN signal on $memory\data_arr[4]$669 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[4]).
+Adding EN signal on $memory\data_arr[3]$667 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[3]).
+Adding EN signal on $memory\data_arr[2]$665 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[2]).
+Adding EN signal on $memory\data_arr[1]$663 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[1]).
+Adding EN signal on $memory\data_arr[0]$661 ($dff) from module cache_2way_clock_gated_icg (D = \mem_resp_data_q, Q = \data_arr[0]).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_2way_clock_gated_icg..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_2way_clock_gated_icg.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: <yosys-share>/techmap.v
+Parsing Verilog input from `<yosys-share>/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$constmap:d52fb5c79053939d5dc2a6fa996717194549edb4$paramod$958f67b8481f0085798c73d1b2b5ba0ce4c14c1f\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { $auto$rtlil.cc:2779:Not$652 2'00 } (3 bits, unsigned)
+  sub \miss_index_q (2 bits, unsigned)
+  add 3'011 (3 bits, unsigned)
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$b3b6ac92d800c6f07aa48f510f923d86a674e5a7\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$8fabc56b80a569262acfc42757a02ca0b8e91278\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~877 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_2way_clock_gated_icg.
+<suppressed ~2700 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_2way_clock_gated_icg'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_2way_clock_gated_icg..
+Removed 1760 unused cells and 388 unused wires.
+<suppressed ~1761 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `cache_2way_clock_gated_icg'. Setting top module to cache_2way_clock_gated_icg.
+
+4.23.1. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+
+4.23.2. Analyzing design hierarchy..
+Top module:  \cache_2way_clock_gated_icg
+Removed 0 unused modules.
+
+4.24. Printing statistics.
+
+=== cache_2way_clock_gated_icg ===
+
+   Number of wires:                252
+   Number of wire bits:           8790
+   Number of public wires:         104
+   Number of public wire bits:    3745
+   Number of ports:                 14
+   Number of port bits:            362
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5553
+     $_AND_                        146
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP_                   2248
+     $_DFF_PN0_                    292
+     $_MUX_                       2634
+     $_NOT_                         25
+     $_OR_                         134
+     $_XOR_                         52
+     $scopeinfo                      5
+     sky130_fd_sc_hd__dlclkp_1       5
+
+4.25. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_clock_gated_icg...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_clock_gated_icg...
+Found and reported 0 problems.
+
+6. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\cache_2way_clock_gated_icg':
+  mapped 304 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 2248 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\cache_2way_clock_gated_icg' to `<abc-temp-dir>/input.blif'..
+Extracted 5251 gates and 7842 wires to a netlist network with 2589 inputs and 2397 outputs.
+
+7.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -X sky130_fd_sc_hd__or4_* -X sky130_fd_sc_hd__or3_* -X sky130_fd_sc_hd__and4_* -X sky130_fd_sc_hd__and3_* -X sky130_fd_sc_hd__lpflow_* -w ./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.18 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_sram_2kbyte_1rw1r_32x512_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__and4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkbufkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_clkinvkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso0p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1n_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_inputiso1p_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrc_8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or3_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__or4_4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__ss_100C_1v60" from "./CACHE/lib/dot_lib/sky130_fd_sc_hd__ss_100C_1v60.lib" has 295 cells (88 skipped: 63 seq; 13 tri-state; 12 no func; 46 dont_use).  Time =     0.22 sec
+ABC: Memory =   19.89 MB. Time =     0.22 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v ./scripts/abc.constr 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__buf_2".
+ABC: Setting output load to be 50.000000.
+ABC: + source ./scripts/speed.abc 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: WireLoad = "none"  Gates =   8703 ( 44.9 %)   Cap = 14.5 ff ( 16.3 %)   Area =    60737.00 ( 49.9 %)   Delay =  5149.34 ps  (  8.7 %)               
+ABC: Path  0 --    2545 : 0    5 pi                         A =   0.00  Df =  64.3  -12.1 ps  S =  95.0 ps  Cin =  0.0 ff  Cout =   9.5 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --    9673 : 1    6 sky130_fd_sc_hd__buf_4     A =   7.51  Df = 331.5  -10.9 ps  S = 121.5 ps  Cin =  2.4 ff  Cout =  22.6 ff  Cmax = 353.4 ff  G =  899  
+ABC: Path  2 --    9800 : 6    3 sky130_fd_sc_hd__mux4_2    A =  22.52  Df =1456.7 -411.1 ps  S = 176.7 ps  Cin =  2.6 ff  Cout =   7.5 ff  Cmax = 187.7 ff  G =  278  
+ABC: Path  3 --    9801 : 2    2 sky130_fd_sc_hd__and2_4    A =   8.76  Df =1781.0 -441.5 ps  S =  64.3 ps  Cin =  2.4 ff  Cout =   3.5 ff  Cmax = 339.7 ff  G =  139  
+ABC: Path  4 --    9807 : 5    1 sky130_fd_sc_hd__a2111oi_0 A =   8.76  Df =2431.3 -507.3 ps  S = 594.7 ps  Cin =  1.8 ff  Cout =   2.4 ff  Cmax =  10.1 ff  G =  127  
+ABC: Path  5 --    9808 : 4    1 sky130_fd_sc_hd__nand4_1   A =   6.26  Df =2767.7 -642.1 ps  S = 150.5 ps  Cin =  2.3 ff  Cout =   1.5 ff  Cmax =  48.5 ff  G =   61  
+ABC: Path  6 --    9876 : 4    2 sky130_fd_sc_hd__and4bb_1  A =  12.51  Df =3326.8 -300.7 ps  S = 128.6 ps  Cin =  1.4 ff  Cout =   4.4 ff  Cmax =  99.8 ff  G =  287  
+ABC: Path  7 --   10695 : 1    6 sky130_fd_sc_hd__buf_2     A =   5.00  Df =3606.2 -290.8 ps  S = 148.6 ps  Cin =  1.7 ff  Cout =  17.0 ff  Cmax = 198.7 ff  G =  949  
+ABC: Path  8 --   10696 : 3    1 sky130_fd_sc_hd__nor3_2    A =  10.01  Df =3705.6 -182.2 ps  S = 241.9 ps  Cin =  4.4 ff  Cout =   4.8 ff  Cmax =  54.9 ff  G =  105  
+ABC: Path  9 --   10697 : 1    2 sky130_fd_sc_hd__buf_6     A =  11.26  Df =3974.0 -111.9 ps  S = 180.8 ps  Cin =  4.6 ff  Cout =  52.5 ff  Cmax = 495.3 ff  G = 1131  
+ABC: Path 10 --   10702 : 2    1 sky130_fd_sc_hd__nand2b_4  A =  13.76  Df =4231.7 -107.8 ps  S =  79.0 ps  Cin =  5.6 ff  Cout =   4.8 ff  Cmax = 330.5 ff  G =   82  
+ABC: Path 11 --   10703 : 1    2 sky130_fd_sc_hd__buf_6     A =  11.26  Df =4503.5 -112.9 ps  S = 180.4 ps  Cin =  4.6 ff  Cout =  52.6 ff  Cmax = 495.3 ff  G = 1132  
+ABC: Path 12 --   10704 : 3    1 sky130_fd_sc_hd__o21ai_1   A =   5.00  Df =4697.7 -162.3 ps  S = 156.9 ps  Cin =  2.3 ff  Cout =   2.5 ff  Cmax =  47.6 ff  G =  103  
+ABC: Path 13 --   10705 : 3    1 sky130_fd_sc_hd__a21oi_1   A =   5.00  Df =4796.7  -80.8 ps  S = 165.8 ps  Cin =  2.3 ff  Cout =   2.5 ff  Cmax =  44.9 ff  G =  103  
+ABC: Path 14 --   10706 : 1    1 sky130_fd_sc_hd__buf_4     A =   7.51  Df =5149.3  -60.4 ps  S = 234.3 ps  Cin =  2.4 ff  Cout =  50.0 ff  Cmax = 353.4 ff  G = 2070  
+ABC: Start-point = pi2544 (\req_addr [6]).  End-point = po2265 ($flatten\u_icg_fsm.$logic_and$CACHE/cache_1/cache_cg/cache_icg_rtl.sv:11$4_Y).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       50
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      319
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:      392
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       35
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:       58
+ABC RESULTS:   sky130_fd_sc_hd__and2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:      347
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:       67
+ABC RESULTS:   sky130_fd_sc_hd__buf_4 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:     3360
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:       89
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:     2228
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__mux2_4 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:      219
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      211
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       88
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:      153
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      136
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor4_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:      154
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:      360
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__or2_0 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__or2_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        2
+ABC RESULTS:        internal signals:     2856
+ABC RESULTS:           input signals:     2589
+ABC RESULTS:          output signals:     2397
+Removing temp directory.
+Removed 0 unused cells and 5172 unused wires.
+
+8. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+9. Executing HILOMAP pass (mapping to constant drivers).
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module cache_2way_clock_gated_icg...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== cache_2way_clock_gated_icg ===
+
+   Number of wires:              11216
+   Number of wire bits:          11564
+   Number of public wires:        2639
+   Number of public wire bits:    2987
+   Number of ports:                 14
+   Number of port bits:            362
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11265
+     sky130_fd_sc_hd__a2111oi_0      9
+     sky130_fd_sc_hd__a2111oi_1      1
+     sky130_fd_sc_hd__a211o_1        1
+     sky130_fd_sc_hd__a211oi_1      50
+     sky130_fd_sc_hd__a21o_1         3
+     sky130_fd_sc_hd__a21oi_1      319
+     sky130_fd_sc_hd__a221o_1       25
+     sky130_fd_sc_hd__a221oi_1     392
+     sky130_fd_sc_hd__a222oi_1       6
+     sky130_fd_sc_hd__a22o_1         6
+     sky130_fd_sc_hd__a22oi_1       24
+     sky130_fd_sc_hd__a2bb2oi_1     13
+     sky130_fd_sc_hd__a311o_1        3
+     sky130_fd_sc_hd__a311oi_1      17
+     sky130_fd_sc_hd__a31oi_1       35
+     sky130_fd_sc_hd__a32oi_1       17
+     sky130_fd_sc_hd__and2_0         2
+     sky130_fd_sc_hd__and2_1        58
+     sky130_fd_sc_hd__and2_4         1
+     sky130_fd_sc_hd__and3b_1        9
+     sky130_fd_sc_hd__and4b_1        1
+     sky130_fd_sc_hd__and4bb_1       2
+     sky130_fd_sc_hd__buf_1        347
+     sky130_fd_sc_hd__buf_2         67
+     sky130_fd_sc_hd__buf_4         22
+     sky130_fd_sc_hd__buf_6          7
+     sky130_fd_sc_hd__clkbuf_1    3360
+     sky130_fd_sc_hd__clkbuf_2       4
+     sky130_fd_sc_hd__conb_1         5
+     sky130_fd_sc_hd__dfrtp_1      304
+     sky130_fd_sc_hd__dfxtp_1     2248
+     sky130_fd_sc_hd__dlclkp_1       5
+     sky130_fd_sc_hd__inv_1         89
+     sky130_fd_sc_hd__inv_2         11
+     sky130_fd_sc_hd__mux2_1      2228
+     sky130_fd_sc_hd__mux2_2         4
+     sky130_fd_sc_hd__mux2_4         6
+     sky130_fd_sc_hd__mux2i_1      219
+     sky130_fd_sc_hd__mux4_2       211
+     sky130_fd_sc_hd__nand2_1       88
+     sky130_fd_sc_hd__nand2_2        2
+     sky130_fd_sc_hd__nand2_4        1
+     sky130_fd_sc_hd__nand2b_1     153
+     sky130_fd_sc_hd__nand2b_4       1
+     sky130_fd_sc_hd__nand3_1       36
+     sky130_fd_sc_hd__nand3b_1       9
+     sky130_fd_sc_hd__nand4_1       22
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1       136
+     sky130_fd_sc_hd__nor2_2         4
+     sky130_fd_sc_hd__nor2_4         1
+     sky130_fd_sc_hd__nor2b_1        4
+     sky130_fd_sc_hd__nor3_1        19
+     sky130_fd_sc_hd__nor3_2         1
+     sky130_fd_sc_hd__nor3b_1       10
+     sky130_fd_sc_hd__nor4_1         8
+     sky130_fd_sc_hd__nor4_4         1
+     sky130_fd_sc_hd__nor4bb_1       1
+     sky130_fd_sc_hd__o2111ai_1      8
+     sky130_fd_sc_hd__o211a_1        1
+     sky130_fd_sc_hd__o211ai_1     154
+     sky130_fd_sc_hd__o211ai_2       3
+     sky130_fd_sc_hd__o21a_1         2
+     sky130_fd_sc_hd__o21ai_0      360
+     sky130_fd_sc_hd__o21ai_1       18
+     sky130_fd_sc_hd__o21bai_1       1
+     sky130_fd_sc_hd__o221ai_1       4
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1       12
+     sky130_fd_sc_hd__o2bb2ai_1      3
+     sky130_fd_sc_hd__o311a_1        2
+     sky130_fd_sc_hd__o311ai_0       1
+     sky130_fd_sc_hd__o311ai_1       1
+     sky130_fd_sc_hd__o31ai_1        2
+     sky130_fd_sc_hd__o32a_1         6
+     sky130_fd_sc_hd__o32ai_1        7
+     sky130_fd_sc_hd__or2_0          4
+     sky130_fd_sc_hd__or2_1          2
+     sky130_fd_sc_hd__or2_2         12
+     sky130_fd_sc_hd__or3b_1         3
+     sky130_fd_sc_hd__or3b_2         3
+     sky130_fd_sc_hd__xnor2_1       24
+     sky130_fd_sc_hd__xor2_1         2
+
+   Chip area for module '\cache_2way_clock_gated_icg': 113453.811200
+     of which used for sequential elements: 52610.457600 (46.37%)
+
+12. Executing Verilog backend.
+Dumping module `\cache_2way_clock_gated_icg'.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 69626a1074, CPU: user 1.99s system 0.26s, MEM: 62.00 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 48% 1x abc (1 sec), 7% 24x opt_expr (0 sec), ...
